@@ -208,7 +208,7 @@ p{margin:0}h1,h2{margin:0}
 </style>
 <section id="s-done" hidden class="done">
   <img src="logo.png" alt="Tatuador de Elite" style="height:34px;width:auto;align-self:center">
-  <div class="devnote" id="devnote" role="status" hidden>Atenção (desenvolvimento): o servidor não confirmou o salvamento deste cadastro. Verifique a variável LEAD_WEBHOOK_URL no backend.</div>
+  <div class="devnote" id="devnote" role="status" hidden>Atenção (desenvolvimento): o cadastro não foi enviado. Confira a constante WEBHOOK_URL no index.html.</div>
   <div class="up" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
     <div class="unlock pop"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></div>
     <h1 class="cond" style="font-size:34px;line-height:1.05;text-transform:uppercase">Parabéns! Seu material foi <span style="color:var(--gold)">desbloqueado.</span></h1>
@@ -235,8 +235,9 @@ p{margin:0}h1,h2{margin:0}
 <script>
 {
 // ===== CONFIGURAÇÃO =====
-// Endpoint do backend (api/lead.js). As credenciais do CRM/webhook ficam em variáveis de ambiente no servidor.
-const LEAD_ENDPOINT = '/api/lead';
+// URL do webhook que recebe os cadastros e os cliques (Make, n8n, Zapier etc.).
+// Vazio = nada é enviado e a tela final avisa que o cadastro não foi salvo.
+const WEBHOOK_URL = '';
 // Link da avaliação estratégica (troque por um link de WhatsApp ou agendamento quando estiver pronto).
 const EVAL_URL = 'https://casteloads.com.br/';
 // IDs de rastreamento (deixe vazio para desativar).
@@ -292,16 +293,16 @@ function track(name, p = {}) {
   } catch (e) {}
 }
 
-// Envia ao backend. Retorna true só se o servidor confirmar o salvamento.
+// Envia o JSON ao webhook num único POST, em modo no-cors com corpo text/plain:
+// funciona com qualquer webhook (Make, n8n, Zapier...) sem configurar CORS e nunca duplica o lead.
+// Retorna false quando não há WEBHOOK_URL ou quando a rede falha. Como a resposta do webhook
+// não é legível nesse modo, erros do lado do webhook aparecem só no histórico dele.
 async function sendLead(payload) {
-  if (!LEAD_ENDPOINT) { console.warn('[Integração] LEAD_ENDPOINT não configurado: o lead NÃO foi salvo.'); return false; }
+  if (!WEBHOOK_URL) { console.warn('[Integração] WEBHOOK_URL não configurado: o lead NÃO foi salvo.'); return false; }
   try {
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
-    const res = await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), keepalive:true, signal:ctrl.signal});
-    clearTimeout(t);
-    if (!res.ok) console.warn('[Integração] O servidor não salvou o lead (status ' + res.status + ').');
-    return res.ok;
-  } catch (e) { console.error('[Integração] Falha ao enviar o lead.'); return false; }
+    await fetch(WEBHOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify(payload), keepalive:true});
+    return true;
+  } catch (e) { console.error('[Integração] Falha de rede ao enviar ao webhook.'); return false; }
 }
 
 let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null};
@@ -469,7 +470,7 @@ $('lead').addEventListener('submit', async e => {
   try { new URLSearchParams(location.search).forEach((v,k) => { if (/^utm_/.test(k)) utm[k] = v; }); } catch (x) {}
   st.leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
   const payload = {
-    lead_id: st.leadId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
+    tipo: 'lead', lead_id: st.leadId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
     resposta_p1: QS[0].opts[st.ans[0]], resposta_p2: QS[1].opts[st.ans[1]], resposta_p3: QS[2].opts[st.ans[2]], resposta_p4: QS[3].opts[st.ans[3]],
     faixa_faturamento: QS[4].opts[st.ans[4]],
     pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3],
@@ -495,11 +496,11 @@ $('lead').addEventListener('submit', async e => {
 
 $('dl').addEventListener('click', () => {
   track('ebook_download');
-  sendLead({lead_id: st.leadId, evento: 'clique_download', data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, evento: 'clique_download', clique_download: true, data_hora: new Date().toISOString()});
 });
 $('eval').addEventListener('click', () => {
   track('avaliacao_estrategica_clique');
-  sendLead({lead_id: st.leadId, evento: 'clique_avaliacao', data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, evento: 'clique_avaliacao', clique_avaliacao: true, data_hora: new Date().toISOString()});
 });
 
 // ---- Ações ----
