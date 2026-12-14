@@ -9,7 +9,7 @@ const LEAD_FIELDS = [
   'resposta_p1', 'resposta_p2', 'resposta_p3', 'resposta_p4', 'faixa_faturamento',
   'pontuacao_posicionamento', 'pontuacao_trafego', 'pontuacao_conscientizacao', 'pontuacao_qualidade_leads',
   'pontuacao_geral', 'classificacao', 'pontos_melhoria', 'qualificacao_comercial',
-  'autorizacao_contato_comercial', 'aceite_privacidade', 'data_hora', 'origem', 'utm',
+  'aceite_privacidade', 'data_hora', 'origem', 'utm',
   'clique_download', 'clique_avaliacao'
 ];
 const EVENTS = ['clique_download', 'clique_avaliacao'];

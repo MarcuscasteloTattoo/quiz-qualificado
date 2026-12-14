@@ -38,7 +38,7 @@ Ainda falta preencher na política de privacidade: `[CANAL DE CONTATO PARA PRIVA
 
 ## Dados enviados ao webhook
 
-Lead (`tipo: "lead"`): `lead_id`, `nome`, `telefone`, `instagram`, `resposta_p1` a `resposta_p4`, `faixa_faturamento`, `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_geral`, `classificacao`, `pontos_melhoria`, `qualificacao_comercial`, `autorizacao_contato_comercial`, `aceite_privacidade`, `data_hora`, `origem`, `utm`, `clique_download`, `clique_avaliacao` e `recebido_em`.
+Lead (`tipo: "lead"`): `lead_id`, `nome`, `telefone`, `instagram`, `resposta_p1` a `resposta_p4`, `faixa_faturamento`, `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_geral`, `classificacao`, `pontos_melhoria`, `qualificacao_comercial`, `aceite_privacidade`, `data_hora`, `origem`, `utm`, `clique_download`, `clique_avaliacao` e `recebido_em`.
 
 Cliques (`tipo: "evento"`): `lead_id`, `evento` (`clique_download` ou `clique_avaliacao`) e `data_hora`. Use o `lead_id` para atualizar o lead no CRM.
 

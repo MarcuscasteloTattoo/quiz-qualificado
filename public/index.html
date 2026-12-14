@@ -168,8 +168,8 @@ p{margin:0}h1,h2{margin:0}
       </div>
     </div>
     <div class="fld">
-      <label for="f-nome">Nome completo</label>
-      <input class="in" id="f-nome" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
+      <label for="f-nome">Primeiro nome</label>
+      <input class="in" id="f-nome" type="text" autocomplete="given-name" maxlength="40" placeholder="Seu primeiro nome">
       <span class="err" id="e-nome" role="alert"></span>
     </div>
     <div class="fld">
@@ -194,7 +194,6 @@ p{margin:0}h1,h2{margin:0}
     </div>
     <label class="chk"><input type="checkbox" id="f-priv"><span>Li e concordo com a política de privacidade e com o uso dos meus dados para liberar o material.</span></label>
     <span class="err" id="e-priv" role="alert" style="margin-top:-10px"></span>
-    <label class="chk" style="color:#D0D0D0"><input type="checkbox" id="f-contact"><span>Autorizo a equipe do Tatuador de Elite e da Castelo Ads a entrar em contato comigo com ofertas comerciais. (Opcional)</span></label>
     <button class="btn" type="submit">LIBERAR MEU E-BOOK</button>
   </form>
 </section>
@@ -457,7 +456,7 @@ $('lead').addEventListener('submit', async e => {
   const nome = $('f-nome').value.trim().replace(/\s+/g,' ');
   const ddi = $('f-ddi').value, d = digits($('f-tel').value), ig = $('f-ig').value.trim();
   const err = {};
-  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’.\- ]+$/.test(nome) || nome.split(' ').filter(w => w.length >= 2).length < 2) err.nome = 'Digite seu nome completo (nome e sobrenome).';
+  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,40}$/.test(nome)) err.nome = 'Digite seu primeiro nome.';
   if (ddi === '+55') { if (!(d.length === 10 || d.length === 11) || Number(d.slice(0,2)) < 11 || (d.length === 11 && d[2] !== '9')) err.tel = 'Digite um WhatsApp válido com DDD.'; }
   else if (ddi === 'outro') { if (d.length < 8 || d.length > 15) err.tel = 'Digite o número com o código do país (ex.: +351 912 345 678).'; }
   else if (d.length < 6 || d.length > 14) err.tel = 'Digite um número de telefone válido.';
@@ -477,7 +476,7 @@ $('lead').addEventListener('submit', async e => {
     pontuacao_geral: Number(r.total.toFixed(1)), classificacao: SCEN[r.si].tag,
     pontos_melhoria: r.weak.map(i => QS[i].name),
     qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
-    autorizacao_contato_comercial: $('f-contact').checked, aceite_privacidade: true,
+    aceite_privacidade: true,
     data_hora: new Date().toISOString(), origem: document.referrer || 'direto', utm,
     clique_download: false, clique_avaliacao: false
   };
