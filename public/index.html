@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Demanda Qualificada</title>
+<meta name="description" content="Descubra em 60 segundos o que está impedindo você de atrair clientes mais qualificados para o seu estúdio de tatuagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0A;--s1:#111;--s2:#141414;--ln:#262626;--gold:#E1AE33;--ink:#fff;--mut:#B8B8B8;--dim:#8A8A8A;--red:#F0555A;--grn:#3FD07F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:20px 20px 48px;min-height:100vh}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:12px;background:var(--gold);color:#0A0A0A;font:700 20px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;cursor:pointer;text-decoration:none;padding:0 14px;text-align:center;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.08);color:#0A0A0A}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#0A0A0A;color:var(--gold);border:1.5px solid var(--gold)}
+button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--s1);border:1px solid #2A2A2A;border-radius:18px}
+.up{animation:up .45s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pop{animation:pop .7s ease both}@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+p{margin:0}h1,h2{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<style>
+.intro{display:flex;flex-direction:column;gap:22px}
+.logo{display:block;height:52px;width:auto;margin:8px auto 0}
+.badge{align-self:center;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em;padding:7px 14px;border-radius:999px}
+.intro h1{text-align:center;font-size:clamp(34px,9vw,44px);line-height:1.05;text-transform:uppercase}
+.intro h1 span{color:var(--gold)}
+.intro .sub{text-align:center;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.3;color:#E6E6E6}
+.lockbox{padding:8px;display:flex;justify-content:center}
+.lockbox svg{width:100%;max-width:280px;height:auto}
+.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.85}}
+</style>
+<section class="intro up" id="s-intro">
+  <img class="logo" src="logo.png" alt="Tatuador de Elite">
+  <div class="badge">DIAGNÓSTICO GRATUITO</div>
+  <h1 class="cond">O que está impedindo você de atrair clientes <span>mais qualificados?</span></h1>
+  <p class="sub">Responda a 5 perguntas e descubra quais pontos da sua estratégia podem estar comprometendo a qualidade dos seus clientes e o crescimento das suas vendas.</p>
+  <div class="facts">
+    <div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Apenas 5 perguntas</div>
+    <div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aprox. 60 segundos</div>
+    <div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Diagnóstico gratuito</div>
+  </div>
+  <div class="card lockbox">
+    <svg role="img" aria-label="Gráfico de atributos bloqueado até o fim do quiz" viewBox="0 0 300 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
+      <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#333" stroke-width="1.5"/>
+      <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#2A2A2A"/>
+      <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#2A2A2A"/>
+      <polygon points="150,125 175,150 150,175 125,150" fill="none" stroke="#2A2A2A"/>
+      <path d="M150 50V250M50 150H250" stroke="#2A2A2A"/>
+      <polygon class="pulse" points="150,82 212,150 150,196 96,150" fill="rgba(225,174,51,.22)" stroke="#E1AE33" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="150" cy="150" r="20" fill="#0A0A0A" stroke="#E1AE33" stroke-width="1.5"/>
+      <path d="M144 149v-4a6 6 0 0 1 12 0v4M142 149h16v10h-16z" fill="none" stroke="#E1AE33" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="150" y="26" font-size="16" fill="#E1AE33">POS</text><text x="150" y="42" font-size="14" fill="#6E6E6E">??</text>
+      <text x="276" y="146" font-size="16" fill="#E1AE33">TRF</text><text x="276" y="163" font-size="14" fill="#6E6E6E">??</text>
+      <text x="150" y="272" font-size="16" fill="#E1AE33">CNS</text><text x="150" y="288" font-size="14" fill="#6E6E6E">??</text>
+      <text x="24" y="146" font-size="16" fill="#E1AE33">QLD</text><text x="24" y="163" font-size="14" fill="#6E6E6E">??</text>
+    </svg>
+  </div>
+  <button class="btn" type="button" data-act="start">DESCOBRIR MEU DIAGNÓSTICO</button>
+</section>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--s2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.qn{width:44px;text-align:right;font-size:18px;color:var(--gold)}
+.bar{height:6px;background:#1F1F1F;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .45s ease}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chips span{text-align:center;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;padding:7px 0;border-radius:6px;border:1px solid var(--ln);background:var(--s1);color:#6E6E6E;transition:all .3s}
+.chips .done{border-color:#5A4A1E;background:rgba(225,174,51,.15);color:var(--gold)}
+.chips .cur{border-color:var(--gold);background:#1A1508;color:var(--gold)}
+.q h2{font-size:30px;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;min-height:60px;border-radius:14px;border:1.5px solid #2A2A2A;background:var(--s2);color:var(--ink);font:15px/1.45 Inter,sans-serif;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.opt:hover{border-color:var(--gold)}.opt:active{transform:scale(.98)}
+.opt b{flex:none;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 17px 'Barlow Condensed',sans-serif;background:#222;color:var(--gold);transition:all .2s}
+.opt.sel{border-color:var(--gold);background:rgba(225,174,51,.12)}
+.opt.sel b{background:var(--gold);color:#0A0A0A}
+</style>
+<section id="s-q" hidden style="flex-direction:column;gap:20px">
+  <div class="top">
+    <button class="back" type="button" data-act="back" aria-label="Voltar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <img src="logo.png" alt="Tatuador de Elite" style="height:30px;width:auto">
+    <div class="qn cond" id="qn">1/5</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="q" id="q" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+
+<style>
+.loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<section id="s-load" hidden class="loading">
+  <svg class="spin" aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="#262626" stroke-width="6"/><path d="M36 6a30 30 0 0 1 30 30" fill="none" stroke="#E1AE33" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="cond up" id="loadmsg" role="status" style="font-weight:600;font-size:24px">Calculando sua pontuação...</div>
+</section>
+
+<style>
+.res{display:flex;flex-direction:column;gap:22px}
+.score{padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.big{font-size:88px;line-height:.9;color:var(--gold)}
+.tag{font-size:15px;letter-spacing:.1em;padding:6px 14px;border-radius:999px}
+.radar{width:100%;max-width:300px;height:auto;margin-top:6px}
+.grow{transform-box:view-box;transform-origin:150px 150px;animation:grow 1s cubic-bezier(.2,.8,.2,1) both .25s}@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.bars{align-self:stretch;display:flex;flex-direction:column;gap:12px;text-align:left}
+.brow .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.brow .h small{font-size:12px}
+.track{height:8px;background:#1F1F1F;border-radius:999px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;border-radius:999px;animation:fill .9s ease both .5s}@keyframes fill{from{width:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two .card{padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.two .card div:first-child{font-size:11px;font-weight:700;letter-spacing:.14em}
+.diag{display:flex;flex-direction:column;gap:12px}
+.diag h2{font-size:28px;line-height:1.1}
+.diag p{font-size:15px;line-height:1.6;color:#D0D0D0}
+.tip{background:var(--s2);border:1px solid #2A2A2A;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.55;color:#E6E6E6}
+.offer{border:1px solid var(--gold);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:16px;background:#0F0D08}
+.offer img{width:62%;max-width:230px;height:auto;align-self:center;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.offer h2{font-size:27px;line-height:1.1}
+.offer p{font-size:15px;color:#D0D0D0}
+.pill{display:flex;gap:10px;align-items:center;font-size:15px}.pill span{color:var(--gold);width:22px}
+</style>
+<section id="s-res" hidden class="res"></section>
+
+<style>
+.form{display:flex;flex-direction:column;gap:18px}
+.form h2{font-size:30px;line-height:1.05}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:14px;font-weight:600}
+.in{height:50px;border-radius:10px;border:1px solid #333;background:var(--s2);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif;width:100%}
+.in.bad,.igw.bad{border-color:var(--red)}
+.err{font-size:13px;color:var(--red)}.err:empty{display:none}
+.igw{display:flex;align-items:center;height:50px;border-radius:10px;border:1px solid #333;background:var(--s2);padding-left:14px}
+.igw input{flex:1;height:100%;border:0;background:transparent;color:var(--ink);padding:0 14px 0 4px;font:16px Inter,sans-serif}
+.igw input:focus{outline:none}.igw:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--gold);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;align-self:flex-start}
+</style>
+<section id="s-form" hidden>
+  <form class="form" id="lead" novalidate>
+    <div class="top">
+      <button class="back" type="button" data-act="toResult" aria-label="Voltar ao diagnóstico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <img src="logo.png" alt="Tatuador de Elite" style="height:30px;width:auto">
+      <div style="width:44px"></div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <img src="capa.jpg" alt="" style="width:64px;height:auto;border-radius:4px;flex:none">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h2 class="cond">Seu material está pronto!</h2>
+        <p style="font-size:14px;color:var(--mut)">Preencha seus dados abaixo para liberar gratuitamente o método Demanda Qualificada.</p>
+      </div>
+    </div>
+    <div class="fld">
+      <label for="f-nome">Nome completo</label>
+      <input class="in" id="f-nome" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
+      <span class="err" id="e-nome" role="alert"></span>
+    </div>
+    <div class="fld">
+      <label for="f-tel">WhatsApp</label>
+      <div style="display:flex;gap:8px">
+        <select class="in" id="f-ddi" aria-label="Código do país" style="flex:none;width:108px;padding:0 8px">
+          <option value="+55">BR +55</option><option value="+351">PT +351</option><option value="+1">US +1</option><option value="+34">ES +34</option><option value="+54">AR +54</option><option value="+44">UK +44</option><option value="outro">Outro</option>
+        </select>
+        <input class="in" id="f-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" style="flex:1">
+      </div>
+      <span class="err" id="e-tel" role="alert"></span>
+    </div>
+    <div class="fld">
+      <label for="f-ig">@ do Instagram profissional</label>
+      <div class="igw" id="igw"><span aria-hidden="true" style="color:var(--gold);font-weight:600">@</span><input id="f-ig" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="seuestudio"></div>
+      <span class="err" id="e-ig" role="alert"></span>
+    </div>
+    <div class="card" style="border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <p style="font-size:13px;color:var(--mut)">Usamos seus dados para liberar o e-book, registrar o seu diagnóstico e analisar o seu Instagram profissional para entender a sua estrutura de captação.</p>
+      <button class="linkbtn" type="button" data-act="policy" id="polbtn" aria-expanded="false">Ver política de privacidade</button>
+      <div id="pol" hidden style="font-size:12px;line-height:1.6;color:#A8A8A8">Dados coletados: nome, WhatsApp, @ do Instagram, respostas do diagnóstico e origem da visita. Responsáveis: Tatuador de Elite e Castelo Ads. Não vendemos seus dados. Você pode pedir acesso, correção ou exclusão a qualquer momento pelo canal [CANAL DE CONTATO PARA PRIVACIDADE]. <a href="#" style="font-weight:600">[Link da política de privacidade completa]</a></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="f-priv"><span>Li e concordo com a política de privacidade e com o uso dos meus dados para liberar o material.</span></label>
+    <span class="err" id="e-priv" role="alert" style="margin-top:-10px"></span>
+    <label class="chk" style="color:#D0D0D0"><input type="checkbox" id="f-contact"><span>Autorizo a equipe do Tatuador de Elite e da Castelo Ads a entrar em contato comigo com ofertas comerciais. (Opcional)</span></label>
+    <button class="btn" type="submit">LIBERAR MEU E-BOOK</button>
+  </form>
+</section>
+
+<style>
+.done{display:flex;flex-direction:column;gap:22px}
+.unlock{width:84px;height:84px;border-radius:999px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(225,174,51,.12),0 0 40px rgba(225,174,51,.35)}
+.devnote{border:1px dashed var(--red);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;color:#F7A3A6}
+.vip{border:1.5px solid var(--gold);border-radius:20px;padding:22px 18px;background:#0F0D08;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 36px rgba(225,174,51,.18)}
+.vip h2{font-size:28px;line-height:1.1}.vip p{font-size:15px;color:#D0D0D0}
+.restart{align-self:center;background:none;border:0;padding:10px;color:var(--dim);font:13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+</style>
+<section id="s-done" hidden class="done">
+  <img src="logo.png" alt="Tatuador de Elite" style="height:34px;width:auto;align-self:center">
+  <div class="devnote" id="devnote" role="status" hidden>Atenção (desenvolvimento): o servidor não confirmou o salvamento deste cadastro. Verifique a variável LEAD_WEBHOOK_URL no backend.</div>
+  <div class="up" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+    <div class="unlock pop"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></div>
+    <h1 class="cond" style="font-size:34px;line-height:1.05;text-transform:uppercase">Parabéns! Seu material foi <span style="color:var(--gold)">desbloqueado.</span></h1>
+    <p style="font-size:15px;color:#D0D0D0">Você deu o primeiro passo para construir uma estrutura de captação mais estratégica e atrair clientes mais qualificados.</p>
+    <p style="font-size:15px;color:#D0D0D0">Agora é hora de colocar o método Demanda Qualificada em prática.</p>
+    <img src="capa.jpg" alt="Capa do e-book Demanda Qualificada" style="width:52%;max-width:200px;height:auto;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+    <a class="btn" id="dl" href="ebook.pdf" download="Demanda-Qualificada-Tatuador-de-Elite.pdf">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>BAIXAR MEU E-BOOK</a>
+    <span id="dlmsg" role="status" style="font-size:13px;color:var(--mut)"></span>
+  </div>
+  <div class="vip pop" id="vip" hidden>
+    <div class="lbl" style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg>BENEFÍCIO EXCLUSIVO DESBLOQUEADO</div>
+    <h2 class="cond">Você ganhou uma avaliação estratégica individual!</h2>
+    <p>Além do material gratuito, queremos oferecer a você a oportunidade de participar de uma reunião individual com nossa equipe.</p>
+    <p>Vamos analisar sua estrutura de marketing, seu posicionamento e suas estratégias de captação para identificar oportunidades de atrair melhores clientes, aumentar suas vendas e desenvolver sua agenda.</p>
+    <p style="font-weight:600;color:#fff">A avaliação é gratuita e sem compromisso.</p>
+    <a class="btn ghost" id="eval" href="https://casteloads.com.br/" target="_blank" rel="noopener">QUERO MINHA AVALIAÇÃO ESTRATÉGICA</a>
+  </div>
+  <button class="restart" type="button" data-act="restart">Refazer o diagnóstico</button>
+</section>
+
+</div>
+
+<script>
+{
+// ===== CONFIGURAÇÃO =====
+// Endpoint do backend (api/lead.js). As credenciais do CRM/webhook ficam em variáveis de ambiente no servidor.
+const LEAD_ENDPOINT = '/api/lead';
+// Link da avaliação estratégica (troque por um link de WhatsApp ou agendamento quando estiver pronto).
+const EVAL_URL = 'https://casteloads.com.br/';
+// IDs de rastreamento (deixe vazio para desativar).
+const META_PIXEL_ID = '';
+const GA4_ID = '';
+
+// Carrega Meta Pixel e GA4 somente se os IDs estiverem preenchidos.
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', META_PIXEL_ID); window.fbq('track', 'PageView');
+}
+if (GA4_ID) {
+  const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID; document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date()); window.gtag('config', GA4_ID);
+}
+
+const QS = [
+  {code:'POS',name:'Posicionamento',tag:'PERGUNTA 01 · POSICIONAMENTO',q:'Como está o seu posicionamento no Instagram atualmente?',opts:['Publico basicamente fotos e vídeos das minhas tatuagens.','Tenho um perfil organizado, mas produzo poucos conteúdos estratégicos.','Tenho um perfil organizado e produzo conteúdos que educam, geram confiança e valorizam meu trabalho.']},
+  {code:'TRF',name:'Tráfego pago',tag:'PERGUNTA 02 · TRÁFEGO PAGO',q:'Como você utiliza o tráfego pago para atrair novos clientes?',opts:['Não invisto em tráfego pago atualmente.','Faço anúncios ou impulsionamentos, mas sem uma estratégia bem definida.','Tenho campanhas estruturadas para captar seguidores e gerar orçamentos.']},
+  {code:'CNS',name:'Conscientização',tag:'PERGUNTA 03 · CONSCIENTIZAÇÃO',q:'Quando um potencial cliente entra em contato, o quanto ele já conhece sobre o seu trabalho?',opts:['Geralmente não conhece meu trabalho e está apenas pesquisando preços.','Conhece algumas das minhas tatuagens, mas ainda preciso explicar meus diferenciais e como funciona meu trabalho.','Já conhece meu trabalho, entende meus diferenciais e possui uma expectativa de investimento alinhada.']},
+  {code:'QLD',name:'Qualidade dos leads',tag:'PERGUNTA 04 · QUALIDADE DOS LEADS',q:'Como você avalia a qualidade dos clientes que solicitam orçamento?',opts:['A maioria só pergunta preço, não responde ou não tem orçamento compatível.','Recebo algumas boas oportunidades, mas também muitos curiosos.','A maioria demonstra interesse real e está disposta a investir no meu trabalho.']},
+  {code:'R$',name:'Faturamento',tag:'PERGUNTA 05 · FATURAMENTO',q:'Qual é o seu faturamento médio mensal com tatuagens?',opts:['Até R$ 5 mil','De R$ 5 mil a R$ 10 mil','De R$ 10 mil a R$ 20 mil','De R$ 20 mil a R$ 50 mil','De R$ 50 mil a R$ 100 mil','Acima de R$ 100 mil']}
+];
+const SCORES = [0,5,10];
+const TIPS = {
+  POS:'Seu perfil pode não estar transmitindo toda a qualidade e o valor do seu trabalho. Melhorar sua apresentação e comunicação pode contribuir para atrair clientes mais qualificados.',
+  TRF:'Sua estratégia de aquisição pode estar limitando a chegada de novos potenciais clientes. Uma estrutura de campanhas bem organizada pode ajudar a gerar oportunidades com maior consistência.',
+  CNS:'Seus potenciais clientes podem estar chegando ao atendimento sem compreender seus diferenciais, a qualidade do seu trabalho e o investimento necessário para contratá-lo.',
+  QLD:'Você pode estar precisando de mecanismos adicionais de filtragem e qualificação para reduzir o volume de curiosos e receber pessoas com maior intenção de contratação.'
+};
+const SCEN = [
+  {tag:'CAPTAÇÃO VULNERÁVEL',bg:'rgba(240,85,90,.15)',color:'#F0555A',title:'Sua estrutura de captação precisa de atenção.',body:['Com base nas suas respostas, identificamos pontos importantes de melhoria na sua estratégia de captação.','A falta de uma estrutura integrada de posicionamento, tráfego pago e qualificação pode estar fazendo com que você atraia muitos curiosos e poucas oportunidades reais de venda.','Você precisa trabalhar a qualidade das oportunidades antes que elas cheguem ao seu WhatsApp.']},
+  {tag:'POTENCIAL INEXPLORADO',bg:'rgba(225,174,51,.15)',color:'#E1AE33',title:'Você pode estar desperdiçando boas oportunidades.',body:['Você já possui uma base de marketing, mas ainda existem pontos na sua estrutura que podem estar limitando a qualidade dos clientes que recebe.','Ao integrar melhor seu posicionamento, suas campanhas e seus mecanismos de qualificação, você poderá atrair pessoas mais conscientes, interessadas e preparadas para contratar seu trabalho.']},
+  {tag:'CAPTAÇÃO AVANÇADA',bg:'rgba(63,208,127,.15)',color:'#3FD07F',title:'Sua estrutura é boa, mas pode evoluir ainda mais.',body:['Você já possui uma estrutura de captação bem desenvolvida.','O próximo passo é aprimorar suas estratégias de aquisição, conscientização e qualificação para buscar maior eficiência, consistência e previsibilidade nas suas oportunidades comerciais.']}
+];
+const LOAD = ['Calculando sua pontuação...','Identificando seus pontos de melhoria...','Preparando seu diagnóstico...'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toFixed(1).replace('.', ',');
+const digits = v => String(v||'').replace(/\D/g,'');
+const timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+// Eventos para Meta Pixel / GA4 — apenas nome do evento e dados não pessoais.
+function track(name, p = {}) {
+  try {
+    if (window.dataLayer && window.dataLayer.push) window.dataLayer.push({event:name, ...p});
+    if (typeof window.gtag === 'function') window.gtag('event', name, p);
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', name, p);
+    console.info('[evento]', name, p);
+  } catch (e) {}
+}
+
+// Envia ao backend. Retorna true só se o servidor confirmar o salvamento.
+async function sendLead(payload) {
+  if (!LEAD_ENDPOINT) { console.warn('[Integração] LEAD_ENDPOINT não configurado: o lead NÃO foi salvo.'); return false; }
+  try {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+    const res = await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), keepalive:true, signal:ctrl.signal});
+    clearTimeout(t);
+    if (!res.ok) console.warn('[Integração] O servidor não salvou o lead (status ' + res.status + ').');
+    return res.ok;
+  } catch (e) { console.error('[Integração] Falha ao enviar o lead.'); return false; }
+}
+
+let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null};
+
+function result() {
+  const vals = [0,1,2,3].map(i => st.ans[i] == null ? 0 : SCORES[st.ans[i]]);
+  const total = (vals[0]+vals[1]+vals[2]+vals[3]) / 4;
+  const si = total < 4 ? 0 : (total < 7.5 ? 1 : 2);
+  const min = Math.min(...vals);
+  const weak = min < 10 ? [0,1,2,3].filter(i => vals[i] === min) : [];
+  const strong = [0,1,2,3].filter(i => vals[i] === 10);
+  return {vals, total, si, weak, strong, perfect: total === 10};
+}
+const qualified = () => st.ans[4] != null && st.ans[4] >= 2;
+
+function show(step) {
+  st.step = step;
+  for (const [k, id] of [['intro','s-intro'],['q','s-q'],['load','s-load'],['res','s-res'],['form','s-form'],['done','s-done']]) {
+    const el = $(id); el.hidden = k !== step;
+    if (k === 'q') el.style.display = step === 'q' ? 'flex' : 'none';
+  }
+  try { window.scrollTo({top:0, behavior:'smooth'}); } catch (e) { window.scrollTo(0,0); }
+}
+
+function renderQ() {
+  const qi = st.qi, q = QS[qi];
+  const answered = st.ans.filter(a => a != null).length;
+  $('qn').textContent = (qi+1) + '/5';
+  $('bar').style.width = (answered/5*100) + '%';
+  $('chips').innerHTML = QS.map((x,i) => `<span class="${i===qi?'cur':(st.ans[i]!=null?'done':'')}">${esc(x.code)}</span>`).join('');
+  $('q').innerHTML = `<div class="up" style="display:flex;flex-direction:column;gap:16px">
+    <div class="lbl">${esc(q.tag)}</div>
+    <h2 class="cond">${esc(q.q)}</h2>
+    <div class="opts">${q.opts.map((t,i) => `<button type="button" class="opt${st.ans[qi]===i?' sel':''}" data-act="pick" data-i="${i}" aria-pressed="${st.ans[qi]===i}"><b>${String.fromCharCode(65+i)}</b><span>${esc(t)}</span></button>`).join('')}</div>
+  </div>`;
+}
+
+function pick(i, btn) {
+  if (st.locked) return;
+  st.locked = true;
+  st.ans[st.qi] = i;
+  document.querySelectorAll('#q .opt').forEach(b => { b.classList.toggle('sel', b === btn); b.setAttribute('aria-pressed', b === btn); });
+  $('bar').style.width = (st.ans.filter(a => a != null).length/5*100) + '%';
+  track('quiz_resposta', {pergunta: st.qi+1});
+  later(() => {
+    st.locked = false;
+    if (st.qi < 4) { st.qi++; renderQ(); try{window.scrollTo(0,0)}catch(e){} }
+    else startLoading();
+  }, 380);
+}
+
+function startLoading() {
+  track('quiz_concluido');
+  show('load');
+  const m = $('loadmsg');
+  const set = t => { m.textContent = t; m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); };
+  set(LOAD[0]);
+  later(() => set(LOAD[1]), 700);
+  later(() => set(LOAD[2]), 1400);
+  later(() => renderResult(true), 2100);
+}
+
+function renderResult(animate) {
+  const r = result(), sc = SCEN[r.si];
+  const p = r.vals.map(v => Math.max(v*10, 3));
+  const dots = [[150,150-p[0]],[150+p[1],150],[150,150+p[2]],[150-p[3],150]];
+  const names = idx => idx.map(i => QS[i].name).join(' · ');
+  const col = v => v === 0 ? 'var(--red)' : (v === 5 ? 'var(--gold)' : 'var(--grn)');
+  const lab = v => v === 0 ? 'Ponto crítico' : (v === 5 ? 'Precisa evoluir' : 'Ponto forte');
+  const body = r.perfect ? ['Você declarou possuir uma boa estrutura em todos os atributos avaliados.','Use o material como uma oportunidade de revisão e aprimoramento, para manter a consistência e a previsibilidade das suas oportunidades comerciais.'] : sc.body;
+  const ax = [['POS',150,26,150,44],['TRF',276,143,276,163],['CNS',150,270,150,289],['QLD',24,143,24,163]];
+  $('s-res').innerHTML = `
+    <img src="logo.png" alt="Tatuador de Elite" style="height:34px;width:auto;align-self:center">
+    <div class="card score up">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mut)">SUA PONTUAÇÃO GERAL</div>
+      <div class="cond" style="display:flex;align-items:baseline;gap:4px"><span class="big" id="big">${animate ? '0,0' : fmt(r.total)}</span><span style="font-size:28px;color:#6E6E6E">/10</span></div>
+      <div class="cond tag" style="background:${sc.bg};color:${sc.color}">${sc.tag}</div>
+      <svg class="radar" role="img" aria-label="Atributos: posicionamento ${r.vals[0]}, tráfego pago ${r.vals[1]}, conscientização ${r.vals[2]}, qualidade dos leads ${r.vals[3]}, de 10" viewBox="0 0 300 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
+        <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#3A3A3A" stroke-width="1.5"/>
+        <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#262626"/>
+        <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#262626"/>
+        <polygon points="150,125 175,150 150,175 125,150" fill="none" stroke="#262626"/>
+        <path d="M150 50V250M50 150H250" stroke="#262626"/>
+        <g class="grow">
+          <polygon points="${dots.map(d => d.join(',')).join(' ')}" fill="rgba(225,174,51,.32)" stroke="#E1AE33" stroke-width="2.5" stroke-linejoin="round"/>
+          ${dots.map(d => `<circle cx="${d[0]}" cy="${d[1]}" r="5" fill="#0A0A0A" stroke="#E1AE33" stroke-width="2.5"/>`).join('')}
+        </g>
+        ${ax.map((a,i) => `<text x="${a[1]}" y="${a[2]}" font-size="15" fill="#B8B8B8">${a[0]}</text><text x="${a[3]}" y="${a[4]}" font-size="19" fill="#fff">${r.vals[i]}</text>`).join('')}
+      </svg>
+      <div class="bars">${r.vals.map((v,i) => `<div class="brow"><div class="h"><span>${QS[i].name}</span><small style="color:${col(v)}">${lab(v)} · <span class="cond" style="font-size:16px">${v}</span></small></div><div class="track"><i style="width:${Math.max(v*10,3)}%;background:${col(v)}"></i></div></div>`).join('')}</div>
+    </div>
+    <div class="two">
+      <div class="card"><div style="color:var(--grn)">PONTOS FORTES</div><div>${r.strong.length ? names(r.strong) : 'Nenhum atributo no nível máximo ainda.'}</div></div>
+      <div class="card"><div style="color:var(--red)">PONTOS DE MELHORIA</div><div>${r.weak.length ? names(r.weak) : 'Nenhum ponto crítico declarado.'}</div></div>
+    </div>
+    <div class="diag">
+      <h2 class="cond">${sc.title}</h2>
+      ${body.map(t => `<p>${t}</p>`).join('')}
+      ${r.weak.map(i => `<div class="tip"><div class="lbl" style="font-size:11px">FOCO · ${QS[i].name.toUpperCase()}</div>${TIPS[QS[i].code]}</div>`).join('')}
+      <p style="font-size:12px;color:var(--dim)">Autoavaliação indicativa, calculada a partir das suas respostas.</p>
+    </div>
+    <div class="offer">
+      <div class="lbl">MATERIAL GRATUITO</div>
+      <img src="capa.jpg" alt="Capa do e-book Demanda Qualificada">
+      <h2 class="cond">Agora que você conhece seus pontos de melhoria, descubra como resolvê-los.</h2>
+      <p>Preparamos um material exclusivo para ensinar você a estruturar os três pilares fundamentais da captação de clientes qualificados:</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="pill"><span class="cond">01</span>Perfil e posicionamento</div>
+        <div class="pill"><span class="cond">02</span>Tráfego pago</div>
+        <div class="pill"><span class="cond">03</span>Infraestrutura e qualificação</div>
+      </div>
+      <p>Aprenda a atrair, conscientizar e filtrar potenciais clientes antes que eles cheguem ao seu WhatsApp.</p>
+      <button class="btn" type="button" data-act="unlock"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>DESBLOQUEAR MEU MATERIAL GRATUITO</button>
+    </div>`;
+  show('res');
+  if (animate) {
+    track('diagnostico_visualizado');
+    const big = $('big'); let f = 0; const N = 26;
+    const iv = setInterval(() => { f++; big.textContent = fmt(f >= N ? r.total : r.total*f/N); if (f >= N) clearInterval(iv); }, 35);
+  }
+}
+
+// ---- Formulário ----
+function maskBR(v) {
+  const d = digits(v).slice(0,11);
+  if (!d) return '';
+  if (d.length <= 2) return '(' + d;
+  if (d.length <= 6) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+  return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+}
+function setErr(k, msg) {
+  $('e-'+k).textContent = msg || '';
+  const el = k === 'ig' ? $('igw') : (k === 'priv' ? null : $('f-'+k));
+  if (el) el.classList.toggle('bad', !!msg);
+}
+$('f-ddi').addEventListener('change', e => {
+  const v = e.target.value; $('f-tel').value = ''; setErr('tel');
+  $('f-tel').placeholder = v === '+55' ? '(11) 99999-9999' : (v === 'outro' ? '+00 000 000 000' : 'Número com DDD');
+});
+$('f-tel').addEventListener('input', e => {
+  const ddi = $('f-ddi').value, v = e.target.value;
+  e.target.value = ddi === '+55' ? maskBR(v) : (ddi === 'outro' ? (digits(v) ? '+' + digits(v).slice(0,15) : '') : digits(v).slice(0,14).replace(/(\d{3})(?=\d)/g,'$1 '));
+  setErr('tel');
+});
+$('f-ig').addEventListener('input', e => { e.target.value = e.target.value.replace(/[@\s]/g,'').slice(0,30); setErr('ig'); });
+$('f-nome').addEventListener('input', () => setErr('nome'));
+$('f-priv').addEventListener('change', () => setErr('priv'));
+
+$('lead').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = $('f-nome').value.trim().replace(/\s+/g,' ');
+  const ddi = $('f-ddi').value, d = digits($('f-tel').value), ig = $('f-ig').value.trim();
+  const err = {};
+  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’.\- ]+$/.test(nome) || nome.split(' ').filter(w => w.length >= 2).length < 2) err.nome = 'Digite seu nome completo (nome e sobrenome).';
+  if (ddi === '+55') { if (!(d.length === 10 || d.length === 11) || Number(d.slice(0,2)) < 11 || (d.length === 11 && d[2] !== '9')) err.tel = 'Digite um WhatsApp válido com DDD.'; }
+  else if (ddi === 'outro') { if (d.length < 8 || d.length > 15) err.tel = 'Digite o número com o código do país (ex.: +351 912 345 678).'; }
+  else if (d.length < 6 || d.length > 14) err.tel = 'Digite um número de telefone válido.';
+  if (!/^(?!.*\.\.)(?!\.)(?!.*\.$)[A-Za-z0-9._]{1,30}$/.test(ig)) err.ig = 'Digite um @ válido (letras, números, ponto ou _).';
+  if (!$('f-priv').checked) err.priv = 'Para continuar, confirme que leu a política de privacidade.';
+  ['nome','tel','ig','priv'].forEach(k => setErr(k, err[k]));
+  if (Object.keys(err).length) { const first = ['nome','tel','ig','priv'].find(k => err[k]); try { $('f-'+first).focus(); } catch (x) {} return; }
+
+  const r = result(), utm = {};
+  try { new URLSearchParams(location.search).forEach((v,k) => { if (/^utm_/.test(k)) utm[k] = v; }); } catch (x) {}
+  st.leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const payload = {
+    lead_id: st.leadId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
+    resposta_p1: QS[0].opts[st.ans[0]], resposta_p2: QS[1].opts[st.ans[1]], resposta_p3: QS[2].opts[st.ans[2]], resposta_p4: QS[3].opts[st.ans[3]],
+    faixa_faturamento: QS[4].opts[st.ans[4]],
+    pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3],
+    pontuacao_geral: Number(r.total.toFixed(1)), classificacao: SCEN[r.si].tag,
+    pontos_melhoria: r.weak.map(i => QS[i].name),
+    qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
+    autorizacao_contato_comercial: $('f-contact').checked, aceite_privacidade: true,
+    data_hora: new Date().toISOString(), origem: document.referrer || 'direto', utm,
+    clique_download: false, clique_avaliacao: false
+  };
+  const sbtn = $('lead').querySelector('[type=submit]');
+  sbtn.disabled = true; sbtn.textContent = 'LIBERANDO...';
+  const saved = await sendLead(payload);
+  sbtn.disabled = false; sbtn.textContent = 'LIBERAR MEU E-BOOK';
+  track('cadastro_realizado');
+  if (qualified()) track('lead_qualificado');
+  $('devnote').hidden = saved;
+  $('vip').hidden = !qualified();
+  $('eval').href = EVAL_URL;
+  $('dlmsg').textContent = '';
+  show('done');
+});
+
+$('dl').addEventListener('click', () => {
+  track('ebook_download');
+  sendLead({lead_id: st.leadId, evento: 'clique_download', data_hora: new Date().toISOString()});
+});
+$('eval').addEventListener('click', () => {
+  track('avaliacao_estrategica_clique');
+  sendLead({lead_id: st.leadId, evento: 'clique_avaliacao', data_hora: new Date().toISOString()});
+});
+
+// ---- Ações ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'start') { st = {...st, step:'q', qi:0, ans:[null,null,null,null,null], locked:false}; track('quiz_iniciado'); renderQ(); show('q'); }
+  else if (a === 'pick') pick(Number(b.dataset.i), b);
+  else if (a === 'back') { if (st.locked) return; if (st.qi > 0) { st.qi--; renderQ(); } else show('intro'); }
+  else if (a === 'unlock') { track('material_desbloqueio_clique'); show('form'); }
+  else if (a === 'toResult') renderResult(false);
+  else if (a === 'policy') { const p = $('pol'); p.hidden = !p.hidden; b.textContent = p.hidden ? 'Ver política de privacidade' : 'Ocultar política de privacidade'; b.setAttribute('aria-expanded', !p.hidden); }
+  else if (a === 'restart') { timers.forEach(clearTimeout); st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null}; show('intro'); }
+});
+
+show('intro');
+track('page_view');
+}
+</script>
+</body>
+</html>
