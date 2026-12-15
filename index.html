@@ -39,7 +39,7 @@ p{margin:0}h1,h2{margin:0}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .facts div{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.3;color:#E6E6E6}
 .lockbox{padding:8px;display:flex;justify-content:center}
-.lockbox svg{width:100%;max-width:280px;height:auto}
+.lockbox svg{width:100%;max-width:340px;height:auto}
 .pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.85}}
 </style>
 <section class="intro up" id="s-intro">
@@ -53,7 +53,7 @@ p{margin:0}h1,h2{margin:0}
     <div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1AE33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Diagnóstico gratuito</div>
   </div>
   <div class="card lockbox">
-    <svg role="img" aria-label="Gráfico de atributos bloqueado até o fim do quiz" viewBox="0 0 300 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
+    <svg role="img" aria-label="Gráfico de atributos bloqueado até o fim do quiz" viewBox="-44 0 388 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
       <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#333" stroke-width="1.5"/>
       <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#2A2A2A"/>
       <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#2A2A2A"/>
@@ -62,10 +62,10 @@ p{margin:0}h1,h2{margin:0}
       <polygon class="pulse" points="150,82 212,150 150,196 96,150" fill="rgba(225,174,51,.22)" stroke="#E1AE33" stroke-width="2" stroke-dasharray="5 5"/>
       <circle cx="150" cy="150" r="20" fill="#0A0A0A" stroke="#E1AE33" stroke-width="1.5"/>
       <path d="M144 149v-4a6 6 0 0 1 12 0v4M142 149h16v10h-16z" fill="none" stroke="#E1AE33" stroke-width="1.8" stroke-linejoin="round"/>
-      <text x="150" y="26" font-size="16" fill="#E1AE33">POS</text><text x="150" y="42" font-size="14" fill="#6E6E6E">??</text>
-      <text x="276" y="146" font-size="16" fill="#E1AE33">TRF</text><text x="276" y="163" font-size="14" fill="#6E6E6E">??</text>
-      <text x="150" y="272" font-size="16" fill="#E1AE33">CNS</text><text x="150" y="288" font-size="14" fill="#6E6E6E">??</text>
-      <text x="24" y="146" font-size="16" fill="#E1AE33">QLD</text><text x="24" y="163" font-size="14" fill="#6E6E6E">??</text>
+      <text x="150" y="24" font-size="16" fill="#E1AE33">Posicionamento</text><text x="150" y="42" font-size="14" fill="#6E6E6E">??</text>
+      <text x="294" y="134" font-size="16" fill="#E1AE33">Tráfego</text><text x="294" y="151" font-size="16" fill="#E1AE33">Pago</text><text x="294" y="169" font-size="14" fill="#6E6E6E">??</text>
+      <text x="150" y="272" font-size="16" fill="#E1AE33">Conscientização</text><text x="150" y="290" font-size="14" fill="#6E6E6E">??</text>
+      <text x="6" y="134" font-size="16" fill="#E1AE33">Qualidade</text><text x="6" y="151" font-size="16" fill="#E1AE33">dos Leads</text><text x="6" y="169" font-size="14" fill="#6E6E6E">??</text>
     </svg>
   </div>
   <button class="btn" type="button" data-act="start">DESCOBRIR MEU DIAGNÓSTICO</button>
@@ -116,7 +116,7 @@ p{margin:0}h1,h2{margin:0}
 .score{padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .big{font-size:88px;line-height:.9;color:var(--gold)}
 .tag{font-size:15px;letter-spacing:.1em;padding:6px 14px;border-radius:999px}
-.radar{width:100%;max-width:300px;height:auto;margin-top:6px}
+.radar{width:100%;max-width:360px;height:auto;margin-top:6px}
 .grow{transform-box:view-box;transform-origin:150px 150px;animation:grow 1s cubic-bezier(.2,.8,.2,1) both .25s}@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .bars{align-self:stretch;display:flex;flex-direction:column;gap:12px;text-align:left}
 .brow .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
@@ -175,9 +175,7 @@ p{margin:0}h1,h2{margin:0}
     <div class="fld">
       <label for="f-tel">WhatsApp</label>
       <div style="display:flex;gap:8px">
-        <select class="in" id="f-ddi" aria-label="Código do país" style="flex:none;width:108px;padding:0 8px">
-          <option value="+55">BR +55</option><option value="+351">PT +351</option><option value="+1">US +1</option><option value="+34">ES +34</option><option value="+54">AR +54</option><option value="+44">UK +44</option><option value="outro">Outro</option>
-        </select>
+        <select class="in" id="f-ddi" aria-label="País do WhatsApp" style="flex:none;width:118px;padding:0 8px"></select>
         <input class="in" id="f-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" style="flex:1">
       </div>
       <span class="err" id="e-tel" role="alert"></span>
@@ -318,8 +316,22 @@ async function sendLead(payload) {
   } catch (e) { console.error('[Integração] Falha de rede ao enviar ao webhook.'); return false; }
 }
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+// Data/hora no fuso da pessoa: formato brasileiro (15/12/2026, 08:11) para Brasil,
+// internacional (2026-12-15, 08:11) para os demais. Sempre envia também o ISO em UTC.
+const FUSO = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) { return ''; } })();
+const BR_GUESS = /^pt-BR/i.test(navigator.language || '') || /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha|Eirunepe)$/.test(FUSO);
+function dateFields(br) {
+  const n = new Date(), z = x => String(x).padStart(2, '0');
+  const dia = z(n.getDate()), mes = z(n.getMonth() + 1), ano = n.getFullYear();
+  return {
+    data: br ? `${dia}/${mes}/${ano}` : `${ano}-${mes}-${dia}`,
+    hora: `${z(n.getHours())}:${z(n.getMinutes())}`,
+    fuso_horario: FUSO,
+    data_hora_iso: n.toISOString()
+  };
+}
 
-let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null, sessionId:null};
+let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null, sessionId:null, br:null};
 
 function result() {
   const vals = [0,1,2,3].map(i => st.ans[i] == null ? 0 : SCORES[st.ans[i]]);
@@ -362,7 +374,7 @@ function pick(i, btn) {
   $('bar').style.width = (st.ans.filter(a => a != null).length/5*100) + '%';
   track('quiz_resposta', {pergunta: st.qi+1});
   sendLead({tipo: 'resposta', session_id: st.sessionId, pergunta: st.qi+1, atributo: QS[st.qi].code, resposta: QS[st.qi].opts[i],
-    pontuacao: st.qi < 4 ? SCORES[i] : '', data_hora: new Date().toISOString(), origem: ORIGEM});
+    pontuacao: st.qi < 4 ? SCORES[i] : '', ...dateFields(BR_GUESS), origem: ORIGEM});
   later(() => {
     st.locked = false;
     if (st.qi < 4) { st.qi++; renderQ(); try{window.scrollTo(0,0)}catch(e){} }
@@ -389,14 +401,15 @@ function renderResult(animate) {
   const col = v => v === 0 ? 'var(--red)' : (v === 5 ? 'var(--gold)' : 'var(--grn)');
   const lab = v => v === 0 ? 'Ponto crítico' : (v === 5 ? 'Precisa evoluir' : 'Ponto forte');
   const body = r.perfect ? ['Você declarou possuir uma boa estrutura em todos os atributos avaliados.','Use o material como uma oportunidade de revisão e aprimoramento, para manter a consistência e a previsibilidade das suas oportunidades comerciais.'] : sc.body;
-  const ax = [['POS',150,26,150,44],['TRF',276,143,276,163],['CNS',150,270,150,289],['QLD',24,143,24,163]];
+  // [linhas do nome, x, y da primeira linha, y do valor]
+  const ax = [[['Posicionamento'],150,22,42],[['Tráfego','Pago'],294,130,169],[['Conscientização'],150,270,290],[['Qualidade','dos Leads'],6,130,169]];
   $('s-res').innerHTML = `
     <img src="logo.png" alt="Tatuador de Elite" style="height:34px;width:auto;align-self:center">
     <div class="card score up">
       <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mut)">SUA PONTUAÇÃO GERAL</div>
       <div class="cond" style="display:flex;align-items:baseline;gap:4px"><span class="big" id="big">${animate ? '0,0' : fmt(r.total)}</span><span style="font-size:28px;color:#6E6E6E">/10</span></div>
       <div class="cond tag" style="background:${sc.bg};color:${sc.color}">${sc.tag}</div>
-      <svg class="radar" role="img" aria-label="Atributos: posicionamento ${r.vals[0]}, tráfego pago ${r.vals[1]}, conscientização ${r.vals[2]}, qualidade dos leads ${r.vals[3]}, de 10" viewBox="0 0 300 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
+      <svg class="radar" role="img" aria-label="Atributos: posicionamento ${r.vals[0]}, tráfego pago ${r.vals[1]}, conscientização ${r.vals[2]}, qualidade dos leads ${r.vals[3]}, de 10" viewBox="-44 0 388 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
         <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#3A3A3A" stroke-width="1.5"/>
         <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#262626"/>
         <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#262626"/>
@@ -406,7 +419,7 @@ function renderResult(animate) {
           <polygon points="${dots.map(d => d.join(',')).join(' ')}" fill="rgba(225,174,51,.32)" stroke="#E1AE33" stroke-width="2.5" stroke-linejoin="round"/>
           ${dots.map(d => `<circle cx="${d[0]}" cy="${d[1]}" r="5" fill="#0A0A0A" stroke="#E1AE33" stroke-width="2.5"/>`).join('')}
         </g>
-        ${ax.map((a,i) => `<text x="${a[1]}" y="${a[2]}" font-size="15" fill="#B8B8B8">${a[0]}</text><text x="${a[3]}" y="${a[4]}" font-size="19" fill="#fff">${r.vals[i]}</text>`).join('')}
+        ${ax.map((a,i) => a[0].map((t,j) => `<text x="${a[1]}" y="${a[2] + j*17}" font-size="16" fill="#B8B8B8">${t}</text>`).join('') + `<text x="${a[1]}" y="${a[3]}" font-size="20" fill="#fff">${r.vals[i]}</text>`).join('')}
       </svg>
       <div class="bars">${r.vals.map((v,i) => `<div class="brow"><div class="h"><span>${QS[i].name}</span><small style="color:${col(v)}">${lab(v)} · <span class="cond" style="font-size:16px">${v}</span></small></div><div class="track"><i style="width:${Math.max(v*10,3)}%;background:${col(v)}"></i></div></div>`).join('')}</div>
     </div>
@@ -442,26 +455,65 @@ function renderResult(animate) {
 }
 
 // ---- Formulário ----
-function maskBR(v) {
-  const d = digits(v).slice(0,11);
+// País, código e máscaras (0 = dígito). Várias máscaras = tamanhos aceitos, do menor ao maior.
+// t = remove o 0 inicial (prefixo de discagem nacional) que a pessoa às vezes digita.
+const PAISES = [
+  {iso:'BR', n:'Brasil',         ddi:'55',  m:['(00) 0000-0000','(00) 00000-0000'], t:1},
+  {iso:'PT', n:'Portugal',       ddi:'351', m:['000 000 000']},
+  {iso:'US', n:'EUA/Canadá',     ddi:'1',   m:['(000) 000-0000'], t:1},
+  {iso:'AR', n:'Argentina',      ddi:'54',  m:['00 0000-0000','0 00 0000-0000'], t:1},
+  {iso:'CL', n:'Chile',          ddi:'56',  m:['0 0000 0000']},
+  {iso:'UY', n:'Uruguai',        ddi:'598', m:['00 000 000'], t:1},
+  {iso:'PY', n:'Paraguai',       ddi:'595', m:['000 000 000'], t:1},
+  {iso:'CO', n:'Colômbia',       ddi:'57',  m:['000 000 0000']},
+  {iso:'MX', n:'México',         ddi:'52',  m:['00 0000 0000']},
+  {iso:'PE', n:'Peru',           ddi:'51',  m:['000 000 000']},
+  {iso:'ES', n:'Espanha',        ddi:'34',  m:['000 00 00 00']},
+  {iso:'IT', n:'Itália',         ddi:'39',  m:['000 000 000','000 000 0000']},
+  {iso:'FR', n:'França',         ddi:'33',  m:['0 00 00 00 00'], t:1},
+  {iso:'DE', n:'Alemanha',       ddi:'49',  m:['000 0000000','000 00000000'], t:1},
+  {iso:'GB', n:'Reino Unido',    ddi:'44',  m:['0000 000000'], t:1},
+  {iso:'IE', n:'Irlanda',        ddi:'353', m:['00 000 0000'], t:1},
+  {iso:'CH', n:'Suíça',          ddi:'41',  m:['00 000 00 00'], t:1},
+  {iso:'AU', n:'Austrália',      ddi:'61',  m:['000 000 000'], t:1},
+  {iso:'JP', n:'Japão',          ddi:'81',  m:['00 0000 0000'], t:1},
+  {iso:'XX', n:'Outro país',     ddi:'',    m:['+000 000 000 000','+0000 000 000 000','+00000 000 000 000']}
+];
+const slots = m => (m.match(/0/g) || []).length;
+function applyMask(d, masks) {
   if (!d) return '';
-  if (d.length <= 2) return '(' + d;
-  if (d.length <= 6) return `(${d.slice(0,2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
-  return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  const mask = masks.find(m => slots(m) >= d.length) || masks[masks.length - 1];
+  let out = '', i = 0;
+  for (const ch of mask) {
+    if (i >= d.length) break;
+    if (ch === '0') out += d[i++]; else out += ch;
+  }
+  return out;
 }
+const pais = () => PAISES.find(p => p.iso === $('f-ddi').value) || PAISES[0];
+function phoneDigits(p, v) {
+  let d = digits(v);
+  if (p.t) d = d.replace(/^0+/, '');
+  return d.slice(0, slots(p.m[p.m.length - 1]));
+}
+const phonePlaceholder = p => p.m[p.iso === 'XX' ? 0 : p.m.length - 1].replace(/0/g, '9');
+$('f-ddi').innerHTML = PAISES.map(p => `<option value="${p.iso}">${p.iso === 'XX' ? 'Outro' : p.iso + ' +' + p.ddi}</option>`).join('');
+$('f-ddi').title = 'País do WhatsApp';
+$('f-tel').placeholder = phonePlaceholder(PAISES[0]);
 function setErr(k, msg) {
   $('e-'+k).textContent = msg || '';
   const el = k === 'ig' ? $('igw') : (k === 'priv' ? null : $('f-'+k));
   if (el) el.classList.toggle('bad', !!msg);
 }
-$('f-ddi').addEventListener('change', e => {
-  const v = e.target.value; $('f-tel').value = ''; setErr('tel');
-  $('f-tel').placeholder = v === '+55' ? '(11) 99999-9999' : (v === 'outro' ? '+00 000 000 000' : 'Número com DDD');
+$('f-ddi').addEventListener('change', () => {
+  const p = pais(), d = phoneDigits(p, $('f-tel').value);
+  $('f-tel').value = applyMask(d, p.m); $('f-tel').placeholder = phonePlaceholder(p);
+  $('f-tel').setAttribute('autocomplete', p.iso === 'XX' ? 'tel' : 'tel-national');
+  setErr('tel');
 });
 $('f-tel').addEventListener('input', e => {
-  const ddi = $('f-ddi').value, v = e.target.value;
-  e.target.value = ddi === '+55' ? maskBR(v) : (ddi === 'outro' ? (digits(v) ? '+' + digits(v).slice(0,15) : '') : digits(v).slice(0,14).replace(/(\d{3})(?=\d)/g,'$1 '));
+  const p = pais();
+  e.target.value = applyMask(phoneDigits(p, e.target.value), p.m);
   setErr('tel');
 });
 $('f-ig').addEventListener('input', e => { e.target.value = e.target.value.replace(/[@\s]/g,'').slice(0,30); setErr('ig'); });
@@ -471,12 +523,13 @@ $('f-priv').addEventListener('change', () => setErr('priv'));
 $('lead').addEventListener('submit', async e => {
   e.preventDefault();
   const nome = $('f-nome').value.trim().replace(/\s+/g,' ');
-  const ddi = $('f-ddi').value, d = digits($('f-tel').value), ig = $('f-ig').value.trim();
+  const p = pais(), d = phoneDigits(p, $('f-tel').value), ig = $('f-ig').value.trim();
   const err = {};
   if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,40}$/.test(nome)) err.nome = 'Digite seu primeiro nome.';
-  if (ddi === '+55') { if (!(d.length === 10 || d.length === 11) || Number(d.slice(0,2)) < 11 || (d.length === 11 && d[2] !== '9')) err.tel = 'Digite um WhatsApp válido com DDD.'; }
-  else if (ddi === 'outro') { if (d.length < 8 || d.length > 15) err.tel = 'Digite o número com o código do país (ex.: +351 912 345 678).'; }
-  else if (d.length < 6 || d.length > 14) err.tel = 'Digite um número de telefone válido.';
+  const okLen = d.length >= slots(p.m[0]) && d.length <= slots(p.m[p.m.length - 1]);
+  if (p.iso === 'BR') { if (!okLen || Number(d.slice(0,2)) < 11 || (d.length === 11 && d[2] !== '9')) err.tel = 'Digite um WhatsApp válido com DDD.'; }
+  else if (p.iso === 'XX') { if (d.length < 8 || d.length > 15 || d[0] === '0') err.tel = 'Digite o número completo com o código do país (ex.: +351 912 345 678).'; }
+  else if (!okLen) err.tel = 'Número incompleto para ' + p.n + ' (formato ' + phonePlaceholder(p) + ').';
   if (!/^(?!.*\.\.)(?!\.)(?!.*\.$)[A-Za-z0-9._]{1,30}$/.test(ig)) err.ig = 'Digite um @ válido (letras, números, ponto ou _).';
   if (!$('f-priv').checked) err.priv = 'Para continuar, confirme que leu a política de privacidade.';
   ['nome','tel','ig','priv'].forEach(k => setErr(k, err[k]));
@@ -484,17 +537,35 @@ $('lead').addEventListener('submit', async e => {
 
   const r = result();
   st.leadId = newId('L');
+  st.br = p.iso === 'BR';
+  const nacional = applyMask(d, p.m);
+  const e164 = '+' + p.ddi + d;
   const payload = {
-    tipo: 'lead', lead_id: st.leadId, session_id: st.sessionId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
-    resposta_p1: QS[0].opts[st.ans[0]], resposta_p2: QS[1].opts[st.ans[1]], resposta_p3: QS[2].opts[st.ans[2]], resposta_p4: QS[3].opts[st.ans[3]],
-    faixa_faturamento: QS[4].opts[st.ans[4]],
+    // identificação
+    tipo: 'lead', lead_id: st.leadId, session_id: st.sessionId,
+    // contato
+    nome, instagram: '@' + ig,
+    pais: p.iso === 'XX' ? 'Outro' : p.n, codigo_pais: p.ddi ? '+' + p.ddi : '',
+    telefone: p.iso === 'BR' ? nacional : (p.iso === 'XX' ? nacional : '+' + p.ddi + ' ' + nacional),
+    telefone_ddd: p.iso === 'BR' ? d.slice(0,2) : '',
+    telefone_e164: p.iso === 'XX' ? '+' + d : e164,
+    whatsapp_link: 'https://wa.me/' + (p.iso === 'XX' ? d : p.ddi + d),
+    // respostas
+    resposta_p1_posicionamento: QS[0].opts[st.ans[0]], resposta_p2_trafego: QS[1].opts[st.ans[1]],
+    resposta_p3_conscientizacao: QS[2].opts[st.ans[2]], resposta_p4_qualidade_leads: QS[3].opts[st.ans[3]],
+    resposta_p5_faturamento: QS[4].opts[st.ans[4]],
+    // pontuação
     pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3],
-    pontuacao_geral: Number(r.total.toFixed(1)), classificacao: SCEN[r.si].tag,
-    pontos_melhoria: r.weak.map(i => QS[i].name),
+    pontuacao_geral: st.br ? fmt(r.total) : r.total.toFixed(1),
+    // diagnóstico e qualificação
+    classificacao: SCEN[r.si].tag, pontos_melhoria: r.weak.map(i => QS[i].name),
     qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
-    aceite_privacidade: true,
-    data_hora: new Date().toISOString(), origem: ORIGEM,
-    clique_download: false, clique_avaliacao: false
+    // consentimento
+    aceite_privacidade: 'sim',
+    // data e origem
+    ...dateFields(st.br), origem: ORIGEM,
+    // cliques (atualizados por eventos)
+    clique_download: 'não', clique_avaliacao: 'não'
   };
   const sbtn = $('lead').querySelector('[type=submit]');
   sbtn.disabled = true; sbtn.textContent = 'LIBERANDO...';
@@ -511,11 +582,11 @@ $('lead').addEventListener('submit', async e => {
 
 $('dl').addEventListener('click', () => {
   track('ebook_download');
-  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_download', clique_download: true, data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_download', clique_download: 'sim', ...dateFields(st.br ?? BR_GUESS)});
 });
 $('eval').addEventListener('click', () => {
   track('avaliacao_estrategica_clique');
-  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_avaliacao', clique_avaliacao: true, data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_avaliacao', clique_avaliacao: 'sim', ...dateFields(st.br ?? BR_GUESS)});
 });
 
 // ---- Ações ----
