@@ -18,7 +18,7 @@ Para publicar, envie os quatro arquivos para a raiz do site, por exemplo `public
 | Constante | Para que serve |
 |---|---|
 | `WEBHOOK_URL` | Webhook do Make que recebe as respostas, o cadastro e os cliques: `https://hook.eu2.make.com/k9inhqnixuvovt99t7pvlgw2iu2zits0` |
-| `EVAL_URL` | Destino do botão "Quero minha avaliação estratégica". Hoje aponta para casteloads.com.br. |
+| `WHATSAPP_NUMERO` / `WHATSAPP_MENSAGEM` | Botão "Quero minha avaliação estratégica" (só para o Grupo 2, abaixo de "Baixar meu e-book"). Abre o WhatsApp do +55 31 97259-9897 com a mensagem: "Olá! Acabei de receber meu diagnóstico Demanda Qualificada e quero agendar minha avaliação estratégica individual." |
 | `META_PIXEL_ID` | ID do Meta Pixel. Vazio desativa. |
 | `GA4_ID` | ID do Google Analytics 4 (`G-XXXX`). Vazio desativa. |
 
