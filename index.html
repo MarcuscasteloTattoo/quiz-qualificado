@@ -146,6 +146,12 @@ p{margin:0}h1,h2{margin:0}
 .in{height:50px;border-radius:10px;border:1px solid #333;background:var(--s2);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif;width:100%}
 .in.bad,.igw.bad{border-color:var(--red)}
 .err{font-size:13px;color:var(--red)}.err:empty{display:none}
+.ddiw{position:relative;flex:none;width:112px;height:50px;border-radius:10px;border:1px solid #333;background:var(--s2)}
+.ddiw:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.ddiv{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 10px;font:600 15px Inter,sans-serif;color:var(--ink);pointer-events:none}
+.ddiv svg{flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.ddiv i{margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-2px) rotate(45deg)}
+#f-ddi{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
 .igw{display:flex;align-items:center;height:50px;border-radius:10px;border:1px solid #333;background:var(--s2);padding-left:14px}
 .igw input{flex:1;height:100%;border:0;background:transparent;color:var(--ink);padding:0 14px 0 4px;font:16px Inter,sans-serif}
 .igw input:focus{outline:none}.igw:focus-within{outline:2px solid var(--gold);outline-offset:2px}
@@ -175,7 +181,10 @@ p{margin:0}h1,h2{margin:0}
     <div class="fld">
       <label for="f-tel">WhatsApp</label>
       <div style="display:flex;gap:8px">
-        <select class="in" id="f-ddi" aria-label="País do WhatsApp" style="flex:none;width:118px;padding:0 8px"></select>
+        <div class="ddiw">
+          <span class="ddiv" id="ddiv" aria-hidden="true"></span>
+          <select id="f-ddi" aria-label="País do WhatsApp"></select>
+        </div>
         <input class="in" id="f-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" style="flex:1">
       </div>
       <span class="err" id="e-tel" role="alert"></span>
@@ -192,7 +201,7 @@ p{margin:0}h1,h2{margin:0}
     </div>
     <label class="chk"><input type="checkbox" id="f-priv"><span>Li e concordo com a política de privacidade e com o uso dos meus dados para liberar o material.</span></label>
     <span class="err" id="e-priv" role="alert" style="margin-top:-10px"></span>
-    <button class="btn" type="submit">LIBERAR MEU E-BOOK</button>
+    <button class="btn" type="submit">BAIXAR MEU E-BOOK</button>
   </form>
 </section>
 
@@ -497,8 +506,36 @@ function phoneDigits(p, v) {
   return d.slice(0, slots(p.m[p.m.length - 1]));
 }
 const phonePlaceholder = p => p.m[p.iso === 'XX' ? 0 : p.m.length - 1].replace(/0/g, '9');
-$('f-ddi').innerHTML = PAISES.map(p => `<option value="${p.iso}">${p.iso === 'XX' ? 'Outro' : p.iso + ' +' + p.ddi}</option>`).join('');
-$('f-ddi').title = 'País do WhatsApp';
+// Bandeiras simplificadas em SVG (30x20), desenhadas na própria página.
+const V3 = (a,b,c) => `<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`;
+const H3 = (a,b,c) => `<rect width="30" height="7" fill="${a}"/><rect y="6.67" width="30" height="6.67" fill="${b}"/><rect y="13.33" width="30" height="6.67" fill="${c}"/>`;
+const UJ = '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.4"/>';
+const FLAGS = {
+  BR:'<rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2L27.6 10 15 17.8 2.4 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1q4.6-1.2 8.8 1.6" stroke="#fff" stroke-width=".8" fill="none"/>',
+  PT:'<rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="3.8" fill="#FFE900"/><rect x="10.4" y="8" width="3.2" height="4.2" rx=".6" fill="#DA291C" stroke="#fff" stroke-width=".5"/>',
+  US:'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*20/13).toFixed(2)}" width="30" height="${(20/13).toFixed(2)}" fill="#B22234"/>`).join('')+'<rect width="13" height="10.77" fill="#3C3B6E"/>',
+  AR:H3('#74ACDF','#fff','#74ACDF')+'<circle cx="15" cy="10" r="2" fill="#F6B40E"/>',
+  CL:'<rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><path d="M5 2.6l.9 2.6h2.7l-2.2 1.6.8 2.6L5 7.8 2.8 9.4l.8-2.6-2.2-1.6h2.7z" fill="#fff"/>',
+  UY:'<rect width="30" height="20" fill="#fff"/>'+[1,3,5,7].map(i=>`<rect y="${(i*20/9).toFixed(2)}" width="30" height="${(20/9).toFixed(2)}" fill="#0038A8"/>`).join('')+'<rect width="11" height="11.1" fill="#fff"/><circle cx="5.5" cy="5.5" r="3" fill="#FCD116"/>',
+  PY:H3('#D52B1E','#fff','#0038A8')+'<circle cx="15" cy="10" r="2" fill="none" stroke="#0038A8" stroke-width=".7"/>',
+  CO:'<rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/>',
+  MX:V3('#006847','#fff','#CE1126')+'<circle cx="15" cy="10" r="2.4" fill="#8C5A2B"/>',
+  PE:V3('#D91023','#fff','#D91023'),
+  ES:'<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+  IT:V3('#009246','#fff','#CE2B37'),
+  FR:V3('#0055A4','#fff','#EF4135'),
+  DE:H3('#000','#DD0000','#FFCE00'),
+  GB:UJ,
+  IE:V3('#169B62','#fff','#FF883E'),
+  CH:'<rect width="30" height="20" fill="#DA291C"/><path d="M13.2 4.5h3.6v3.7h3.7v3.6h-3.7v3.7h-3.6v-3.7H9.5V8.2h3.7z" fill="#fff"/>',
+  AU:'<rect width="30" height="20" fill="#012169"/><g transform="scale(.5)">'+UJ+'</g><path d="M7.5 13.2l.7 1.6 1.7-.4-.8 1.6 1.4 1.1-1.7.3v1.7l-1.3-1.1-1.3 1.1v-1.7l-1.7-.3 1.4-1.1-.8-1.6 1.7.4z" fill="#fff"/><circle cx="22.5" cy="4" r=".9" fill="#fff"/><circle cx="19.5" cy="9" r=".9" fill="#fff"/><circle cx="25.5" cy="8" r=".9" fill="#fff"/><circle cx="22.5" cy="15.5" r=".9" fill="#fff"/>',
+  JP:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.6" fill="#BC002D"/>',
+  XX:'<rect width="30" height="20" fill="#1F1F1F"/><circle cx="15" cy="10" r="7" fill="none" stroke="#E1AE33" stroke-width="1.2"/><ellipse cx="15" cy="10" rx="3" ry="7" fill="none" stroke="#E1AE33" stroke-width="1"/><path d="M8 10h14" stroke="#E1AE33" stroke-width="1"/>'
+};
+const flagSvg = iso => `<svg width="27" height="18" viewBox="0 0 30 20">${FLAGS[iso] || FLAGS.XX}</svg>`;
+$('f-ddi').innerHTML = PAISES.map(p => `<option value="${p.iso}">${p.n}${p.ddi ? ' (+' + p.ddi + ')' : ''}</option>`).join('');
+function paintDdi() { const p = pais(); $('ddiv').innerHTML = flagSvg(p.iso) + `<span>${p.ddi ? '+' + p.ddi : '+'}</span><i></i>`; }
+paintDdi();
 $('f-tel').placeholder = phonePlaceholder(PAISES[0]);
 function setErr(k, msg) {
   $('e-'+k).textContent = msg || '';
@@ -506,6 +543,7 @@ function setErr(k, msg) {
   if (el) el.classList.toggle('bad', !!msg);
 }
 $('f-ddi').addEventListener('change', () => {
+  paintDdi();
   const p = pais(), d = phoneDigits(p, $('f-tel').value);
   $('f-tel').value = applyMask(d, p.m); $('f-tel').placeholder = phonePlaceholder(p);
   $('f-tel').setAttribute('autocomplete', p.iso === 'XX' ? 'tel' : 'tel-national');
@@ -568,9 +606,9 @@ $('lead').addEventListener('submit', async e => {
     clique_download: 'não', clique_avaliacao: 'não'
   };
   const sbtn = $('lead').querySelector('[type=submit]');
-  sbtn.disabled = true; sbtn.textContent = 'LIBERANDO...';
+  sbtn.disabled = true; sbtn.textContent = 'PREPARANDO...';
   const saved = await sendLead(payload);
-  sbtn.disabled = false; sbtn.textContent = 'LIBERAR MEU E-BOOK';
+  sbtn.disabled = false; sbtn.textContent = 'BAIXAR MEU E-BOOK';
   track('cadastro_realizado');
   if (qualified()) track('lead_qualificado');
   $('devnote').hidden = saved;

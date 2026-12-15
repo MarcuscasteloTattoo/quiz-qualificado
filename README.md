@@ -52,7 +52,7 @@ No Make, use um filtro ou roteador pelo campo `tipo` para tratar cada envio.
 
 ## Telefone
 
-O seletor tem 19 países (Brasil, Portugal, EUA/Canadá, Argentina, Chile, Uruguai, Paraguai, Colômbia, México, Peru, Espanha, Itália, França, Alemanha, Reino Unido, Irlanda, Suíça, Austrália e Japão) e a opção "Outro", em que a pessoa digita o número com o código do país. Cada país tem a sua máscara e a validação de tamanho. O 0 inicial de discagem nacional (como `0xx` no Brasil ou `07...` no Reino Unido) é removido automaticamente. Para incluir ou ajustar um país, edite a lista `PAISES` no `index.html`.
+O seletor tem 19 países (Brasil, Portugal, EUA/Canadá, Argentina, Chile, Uruguai, Paraguai, Colômbia, México, Peru, Espanha, Itália, França, Alemanha, Reino Unido, Irlanda, Suíça, Austrália e Japão) e a opção "Outro país", em que a pessoa digita o número com o código do país. O seletor mostra a bandeira e o código do país escolhido; as bandeiras são desenhos SVG simplificados, dentro do próprio `index.html` (objeto `FLAGS`). Cada país tem a sua máscara e a validação de tamanho. O 0 inicial de discagem nacional (como `0xx` no Brasil ou `07...` no Reino Unido) é removido automaticamente. Para incluir ou ajustar um país, edite a lista `PAISES` no `index.html`.
 
 ## Eventos de rastreamento
 
