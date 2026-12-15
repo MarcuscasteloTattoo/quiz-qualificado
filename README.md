@@ -26,29 +26,29 @@ O envio é um `POST` `application/x-www-form-urlencoded` (modo `no-cors`), e o M
 
 ## Dados enviados ao webhook
 
-Cada pessoa recebe um `session_id` ao começar o quiz. Ele liga as respostas ao cadastro. Em todos os envios vão `data`, `hora`, `fuso_horario` e `data_hora_iso` (UTC):
-- **Brasil:** `data` no formato `15/12/2026` e `hora` como `08:11`.
-- **Outros países:** `data` no formato `2026-12-15`. A hora é sempre a do fuso da pessoa.
-- Antes do cadastro, o formato da data é escolhido pelo idioma ou fuso do navegador.
+**Todo envio tem os mesmos 43 campos, sempre na mesma ordem.** Os campos que ainda não existem naquele momento vão vazios. Assim o Make reconhece todos os campos logo no primeiro envio, e cada envio traz tudo o que foi respondido até ali. Uma pessoa que completa o quiz gera 6 a 8 envios, todos com o mesmo `session_id`:
 
-**Resposta** (`tipo=resposta`), enviada a cada pergunta respondida: `session_id`, `pergunta` (1 a 5), `atributo` (POS, TRF, CNS, QLD ou R$), `resposta`, `pontuacao` (0, 5 ou 10 nas perguntas 1 a 4; na pergunta 5, a nota de Vendas: 2, 4, 6, 7, 9 ou 10), datas e `origem`. Se a pessoa voltar e trocar uma resposta, a pergunta é enviada de novo, e vale a mais recente.
+| `tipo` | `evento` | Quando |
+|---|---|---|
+| `resposta` | (vazio) | A cada pergunta respondida (5 envios); `pergunta`, `atributo`, `resposta` e `pontuacao` mostram a resposta daquele momento |
+| `lead` | `cadastro` | Quando a pessoa envia o formulário |
+| `evento` | `clique_download` | Clique em "Baixar meu e-book" na tela final |
+| `evento` | `clique_avaliacao` | Clique em "Quero minha avaliação estratégica" |
 
-**Lead** (`tipo=lead`), enviado no cadastro, nesta ordem:
-- Identificação: `lead_id`, `session_id`
-- Contato: `nome`, `instagram`, `pais`, `codigo_pais`, `telefone`, `telefone_ddd`, `telefone_e164`, `whatsapp_link`
-  - Brasil: `telefone` = `(11) 98765-4321` e `telefone_ddd` = `11`
-  - Outros países: `telefone` = `+351 912 345 678`, com o código do país, e `telefone_ddd` vazio
-  - `telefone_e164` = `+5511987654321` e `whatsapp_link` = `https://wa.me/5511987654321`
-- Respostas: `resposta_p1_posicionamento`, `resposta_p2_trafego`, `resposta_p3_conscientizacao`, `resposta_p4_qualidade_leads`, `resposta_p5_faturamento`
-- Pontuação: `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_vendas`, `pontuacao_geral` (`6,3` no Brasil, `6.3` nos demais)
-- Diagnóstico: `classificacao`, `pontos_melhoria` (separados por vírgula), `qualificacao_comercial`
-- Consentimento: `aceite_privacidade` (`sim`)
-- Data e origem: `data`, `hora`, `fuso_horario`, `data_hora_iso`, `origem`, `utm_*`
-- Cliques: `clique_download` e `clique_avaliacao` (`não`; os eventos de clique trazem `sim`)
+Campos, em ordem:
+- **Identificação:** `tipo`, `evento`, `session_id`, `lead_id`
+- **Resposta do momento:** `pergunta`, `atributo`, `resposta`, `pontuacao`
+- **Contato:** `nome`, `instagram`, `pais`, `codigo_pais`, `telefone`, `telefone_ddd`, `telefone_e164`, `whatsapp_link`
+  - Brasil: `telefone` = `(11) 98765-4321`, `telefone_ddd` = `11`
+  - Outros países: `telefone` = `+351 912 345 678`
+- **Respostas acumuladas:** `resposta_p1_posicionamento`, `resposta_p2_trafego`, `resposta_p3_conscientizacao`, `resposta_p4_qualidade_leads`, `resposta_p5_faturamento`
+- **Pontuação:** `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_vendas`, `pontuacao_geral` (`6,4` no Brasil, `6.4` nos demais)
+- **Diagnóstico:** `classificacao`, `pontos_melhoria`, `qualificacao_comercial`
+- **Consentimento:** `aceite_privacidade` (`sim` após o cadastro)
+- **Cliques:** `clique_download`, `clique_avaliacao` (`sim`/`não`)
+- **Data e origem:** `data` (`15/12/2026` no Brasil, `2026-12-15` nos demais), `hora`, `fuso_horario`, `data_hora_iso` (UTC), `origem`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 
-**Cliques** (`tipo=evento`): `lead_id`, `session_id`, `evento` (`clique_download` ou `clique_avaliacao`), `clique_download` ou `clique_avaliacao` (`sim`) e as datas.
-
-No Make, use um filtro ou roteador pelo campo `tipo` para tratar cada envio.
+**No Make:** para gravar só leads completos, filtre `tipo` = `lead`. Para acompanhar quem abandonou o quiz, use os envios `tipo` = `resposta`, agrupados por `session_id`.
 
 ## Telefone
 
