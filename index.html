@@ -341,36 +341,27 @@ function dateFields(br) {
   };
 }
 
-// Todo envio ao webhook leva o MESMO conjunto de campos, nesta ordem, preenchido com o que já
-// se sabe naquele momento (vazio quando ainda não existe). Assim o Make reconhece todos os campos
-// a partir de qualquer envio, e cada envio traz as respostas acumuladas até ali.
-// tipo: resposta | lead | evento
-function record(tipo, extra = {}) {
-  const r = result(), done = st.ans.every(a => a != null), br = st.br ?? BR_GUESS, c = st.contact || {};
-  const ans = i => st.ans[i] == null ? '' : QS[i].opts[st.ans[i]];
-  const pts = i => st.ans[i] == null ? '' : r.vals[i];
+// Único envio ao webhook: feito quando a pessoa conclui o cadastro e vai para a tela de baixar o e-book.
+function record() {
+  const r = result(), br = st.br ?? BR_GUESS, c = st.contact || {};
   return {
     // identificação
-    tipo, evento: extra.evento || '', session_id: st.sessionId || '', lead_id: st.leadId || '',
-    // resposta enviada neste momento (só em tipo=resposta)
-    pergunta: extra.pergunta || '', atributo: extra.atributo || '', resposta: extra.resposta || '', pontuacao: extra.pontuacao ?? '',
-    // contato (preenchido a partir do cadastro)
+    lead_id: st.leadId || '', session_id: st.sessionId || '',
+    // contato
     nome: c.nome || '', instagram: c.instagram || '', pais: c.pais || '', codigo_pais: c.codigo_pais || '',
     telefone: c.telefone || '', telefone_ddd: c.telefone_ddd || '', telefone_e164: c.telefone_e164 || '', whatsapp_link: c.whatsapp_link || '',
-    // respostas acumuladas
-    resposta_p1_posicionamento: ans(0), resposta_p2_trafego: ans(1), resposta_p3_conscientizacao: ans(2),
-    resposta_p4_qualidade_leads: ans(3), resposta_p5_faturamento: ans(4),
-    // pontuação acumulada
-    pontuacao_posicionamento: pts(0), pontuacao_trafego: pts(1), pontuacao_conscientizacao: pts(2),
-    pontuacao_qualidade_leads: pts(3), pontuacao_vendas: pts(4),
-    pontuacao_geral: done ? (br ? fmt(r.total) : r.total.toFixed(1)) : '',
-    // diagnóstico e qualificação (após a última pergunta)
-    classificacao: done ? SCEN[r.si].tag : '', pontos_melhoria: done ? r.weak.map(i => ATTRS[i].name) : '',
-    qualificacao_comercial: st.ans[4] == null ? '' : (qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material'),
+    // respostas
+    resposta_p1_posicionamento: QS[0].opts[st.ans[0]], resposta_p2_trafego: QS[1].opts[st.ans[1]], resposta_p3_conscientizacao: QS[2].opts[st.ans[2]],
+    resposta_p4_qualidade_leads: QS[3].opts[st.ans[3]], resposta_p5_faturamento: QS[4].opts[st.ans[4]],
+    // pontuação
+    pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2],
+    pontuacao_qualidade_leads: r.vals[3], pontuacao_vendas: r.vals[4],
+    pontuacao_geral: br ? fmt(r.total) : r.total.toFixed(1),
+    // diagnóstico e qualificação
+    classificacao: SCEN[r.si].tag, pontos_melhoria: r.weak.map(i => ATTRS[i].name),
+    qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
     // consentimento
-    aceite_privacidade: st.leadId ? 'sim' : '',
-    // cliques
-    clique_download: st.clickDl ? 'sim' : 'não', clique_avaliacao: st.clickEval ? 'sim' : 'não',
+    aceite_privacidade: 'sim',
     // data e origem
     ...dateFields(br), origem: ORIGEM
   };
@@ -420,8 +411,6 @@ function pick(i, btn) {
   document.querySelectorAll('#q .opt').forEach(b => { b.classList.toggle('sel', b === btn); b.setAttribute('aria-pressed', b === btn); });
   $('bar').style.width = (st.ans.filter(a => a != null).length/5*100) + '%';
   track('quiz_resposta', {pergunta: st.qi+1});
-  sendLead(record('resposta', {pergunta: st.qi+1, atributo: QS[st.qi].code, resposta: QS[st.qi].opts[i],
-    pontuacao: st.qi < 4 ? SCORES[i] : VENDAS_SCORES[i]}));
   later(() => {
     st.locked = false;
     if (st.qi < 4) { st.qi++; renderQ(); try{window.scrollTo(0,0)}catch(e){} }
@@ -620,7 +609,7 @@ $('lead').addEventListener('submit', async e => {
     telefone_e164: p.iso === 'XX' ? '+' + d : e164,
     whatsapp_link: 'https://wa.me/' + (p.iso === 'XX' ? d : p.ddi + d)
   };
-  const payload = record('lead', {evento: 'cadastro'});
+  const payload = record();
   const sbtn = $('lead').querySelector('[type=submit]');
   sbtn.disabled = true; sbtn.textContent = 'PREPARANDO...';
   const saved = await sendLead(payload);
@@ -636,20 +625,16 @@ $('lead').addEventListener('submit', async e => {
 
 $('dl').addEventListener('click', () => {
   track('ebook_download');
-  st.clickDl = true;
-  sendLead(record('evento', {evento: 'clique_download'}));
 });
 $('eval').addEventListener('click', () => {
   track('avaliacao_estrategica_clique');
-  st.clickEval = true;
-  sendLead(record('evento', {evento: 'clique_avaliacao'}));
 });
 
 // ---- Ações ----
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'start') { st = {...st, step:'q', qi:0, ans:[null,null,null,null,null], locked:false, sessionId: newId('S'), leadId:null, contact:null, br:null, clickDl:false, clickEval:false}; track('quiz_iniciado'); renderQ(); show('q'); }
+  if (a === 'start') { st = {...st, step:'q', qi:0, ans:[null,null,null,null,null], locked:false, sessionId: newId('S'), leadId:null, contact:null, br:null}; track('quiz_iniciado'); renderQ(); show('q'); }
   else if (a === 'pick') pick(Number(b.dataset.i), b);
   else if (a === 'back') { if (st.locked) return; if (st.qi > 0) { st.qi--; renderQ(); } else show('intro'); }
   else if (a === 'unlock') { track('material_desbloqueio_clique'); show('form'); }

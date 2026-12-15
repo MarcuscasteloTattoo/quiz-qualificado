@@ -26,29 +26,18 @@ O envio é um `POST` `application/x-www-form-urlencoded` (modo `no-cors`), e o M
 
 ## Dados enviados ao webhook
 
-**Todo envio tem os mesmos 43 campos, sempre na mesma ordem.** Os campos que ainda não existem naquele momento vão vazios. Assim o Make reconhece todos os campos logo no primeiro envio, e cada envio traz tudo o que foi respondido até ali. Uma pessoa que completa o quiz gera 6 a 8 envios, todos com o mesmo `session_id`:
+**O quiz faz um único envio por pessoa:** quando ela conclui o cadastro e vai para a tela de baixar o e-book. Nada é enviado durante as perguntas, nem quando o formulário tem erro, nem nos cliques (o download e a avaliação continuam registrados só como eventos de rastreamento).
 
-| `tipo` | `evento` | Quando |
-|---|---|---|
-| `resposta` | (vazio) | A cada pergunta respondida (5 envios); `pergunta`, `atributo`, `resposta` e `pontuacao` mostram a resposta daquele momento |
-| `lead` | `cadastro` | Quando a pessoa envia o formulário |
-| `evento` | `clique_download` | Clique em "Baixar meu e-book" na tela final |
-| `evento` | `clique_avaliacao` | Clique em "Quero minha avaliação estratégica" |
-
-Campos, em ordem:
-- **Identificação:** `tipo`, `evento`, `session_id`, `lead_id`
-- **Resposta do momento:** `pergunta`, `atributo`, `resposta`, `pontuacao`
+Campos, em ordem (35):
+- **Identificação:** `lead_id`, `session_id`
 - **Contato:** `nome`, `instagram`, `pais`, `codigo_pais`, `telefone`, `telefone_ddd`, `telefone_e164`, `whatsapp_link`
   - Brasil: `telefone` = `(11) 98765-4321`, `telefone_ddd` = `11`
   - Outros países: `telefone` = `+351 912 345 678`
-- **Respostas acumuladas:** `resposta_p1_posicionamento`, `resposta_p2_trafego`, `resposta_p3_conscientizacao`, `resposta_p4_qualidade_leads`, `resposta_p5_faturamento`
+- **Respostas:** `resposta_p1_posicionamento`, `resposta_p2_trafego`, `resposta_p3_conscientizacao`, `resposta_p4_qualidade_leads`, `resposta_p5_faturamento`
 - **Pontuação:** `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_vendas`, `pontuacao_geral` (`6,4` no Brasil, `6.4` nos demais)
 - **Diagnóstico:** `classificacao`, `pontos_melhoria`, `qualificacao_comercial`
-- **Consentimento:** `aceite_privacidade` (`sim` após o cadastro)
-- **Cliques:** `clique_download`, `clique_avaliacao` (`sim`/`não`)
+- **Consentimento:** `aceite_privacidade` (`sim`)
 - **Data e origem:** `data` (`15/12/2026` no Brasil, `2026-12-15` nos demais), `hora`, `fuso_horario`, `data_hora_iso` (UTC), `origem`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
-
-**No Make:** para gravar só leads completos, filtre `tipo` = `lead`. Para acompanhar quem abandonou o quiz, use os envios `tipo` = `resposta`, agrupados por `session_id`.
 
 ## Telefone
 
