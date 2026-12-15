@@ -31,7 +31,7 @@ Cada pessoa recebe um `session_id` ao começar o quiz. Ele liga as respostas ao 
 - **Outros países:** `data` no formato `2026-12-15`. A hora é sempre a do fuso da pessoa.
 - Antes do cadastro, o formato da data é escolhido pelo idioma ou fuso do navegador.
 
-**Resposta** (`tipo=resposta`), enviada a cada pergunta respondida: `session_id`, `pergunta` (1 a 5), `atributo` (POS, TRF, CNS, QLD ou R$), `resposta`, `pontuacao` (0, 5 ou 10, vazia na pergunta 5), datas e `origem`. Se a pessoa voltar e trocar uma resposta, a pergunta é enviada de novo, e vale a mais recente.
+**Resposta** (`tipo=resposta`), enviada a cada pergunta respondida: `session_id`, `pergunta` (1 a 5), `atributo` (POS, TRF, CNS, QLD ou R$), `resposta`, `pontuacao` (0, 5 ou 10 nas perguntas 1 a 4; na pergunta 5, a nota de Vendas: 2, 4, 6, 7, 9 ou 10), datas e `origem`. Se a pessoa voltar e trocar uma resposta, a pergunta é enviada de novo, e vale a mais recente.
 
 **Lead** (`tipo=lead`), enviado no cadastro, nesta ordem:
 - Identificação: `lead_id`, `session_id`
@@ -40,7 +40,7 @@ Cada pessoa recebe um `session_id` ao começar o quiz. Ele liga as respostas ao 
   - Outros países: `telefone` = `+351 912 345 678`, com o código do país, e `telefone_ddd` vazio
   - `telefone_e164` = `+5511987654321` e `whatsapp_link` = `https://wa.me/5511987654321`
 - Respostas: `resposta_p1_posicionamento`, `resposta_p2_trafego`, `resposta_p3_conscientizacao`, `resposta_p4_qualidade_leads`, `resposta_p5_faturamento`
-- Pontuação: `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_geral` (`6,3` no Brasil, `6.3` nos demais)
+- Pontuação: `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_vendas`, `pontuacao_geral` (`6,3` no Brasil, `6.3` nos demais)
 - Diagnóstico: `classificacao`, `pontos_melhoria` (separados por vírgula), `qualificacao_comercial`
 - Consentimento: `aceite_privacidade` (`sim`)
 - Data e origem: `data`, `hora`, `fuso_horario`, `data_hora_iso`, `origem`, `utm_*`
@@ -59,3 +59,12 @@ O seletor tem 19 países (Brasil, Portugal, EUA/Canadá, Argentina, Chile, Urugu
 `page_view`, `quiz_iniciado`, `quiz_resposta` (só o número da pergunta), `quiz_concluido`, `diagnostico_visualizado`, `material_desbloqueio_clique`, `cadastro_realizado`, `ebook_download`, `lead_qualificado` e `avaliacao_estrategica_clique`. Nenhum evento leva dados pessoais, faturamento ou respostas.
 
 Ainda falta preencher na política de privacidade: `[CANAL DE CONTATO PARA PRIVACIDADE]` e `[Link da política de privacidade completa]`.
+
+## Regras de pontuação
+
+- **Polos e notas:** o radar tem 5 polos. Posicionamento, Tráfego pago, Conscientização e Qualidade dos leads valem 0, 5 ou 10. Vendas vem da faixa de faturamento (pergunta 5): até R$ 5 mil = 2; de 5 a 10 mil = 4; de 10 a 20 mil = 6; de 20 a 50 mil = 7; de 50 a 100 mil = 9; acima de 100 mil = 10.
+- **Nota geral:** média dos 5 polos, com uma casa decimal.
+- **Classificação:** menos de 4 é Captação vulnerável; de 4 a menos de 7,5 é Potencial inexplorado; de 7,5 a 10 é Captação avançada. Com 10/10, o texto é de revisão e aprimoramento.
+- **Barras:** abaixo de 4 é "Ponto crítico" (vermelho); de 4 a menos de 8 é "Precisa evoluir" (dourado); 8 ou mais é "Ponto forte" (verde).
+- **Pontos de melhoria:** os polos com a menor nota (todos, em caso de empate), cada um com a sua orientação. **Pontos fortes:** os polos com nota 8 ou mais que não estejam entre os de melhoria.
+- **Grupo 2** (faturamento a partir de R$ 10 mil): vê o convite para a avaliação estratégica, independentemente da nota.

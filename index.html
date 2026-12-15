@@ -54,18 +54,11 @@ p{margin:0}h1,h2{margin:0}
   </div>
   <div class="card lockbox">
     <svg role="img" aria-label="Gráfico de atributos bloqueado até o fim do quiz" viewBox="-44 0 388 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
-      <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#333" stroke-width="1.5"/>
-      <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#2A2A2A"/>
-      <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#2A2A2A"/>
-      <polygon points="150,125 175,150 150,175 125,150" fill="none" stroke="#2A2A2A"/>
-      <path d="M150 50V250M50 150H250" stroke="#2A2A2A"/>
-      <polygon class="pulse" points="150,82 212,150 150,196 96,150" fill="rgba(225,174,51,.22)" stroke="#E1AE33" stroke-width="2" stroke-dasharray="5 5"/>
+      <polygon points="150.0,50.0 245.1,119.1 208.8,230.9 91.2,230.9 54.9,119.1" fill="none" stroke="#333" stroke-width="1.5"/><polygon points="150.0,75.0 221.3,126.8 194.1,210.7 105.9,210.7 78.7,126.8" fill="none" stroke="#2A2A2A"/><polygon points="150.0,100.0 197.6,134.5 179.4,190.5 120.6,190.5 102.4,134.5" fill="none" stroke="#2A2A2A"/><polygon points="150.0,125.0 173.8,142.3 164.7,170.2 135.3,170.2 126.2,142.3" fill="none" stroke="#2A2A2A"/><path d="M150 150L150.0 50.0 M150 150L245.1 119.1 M150 150L208.8 230.9 M150 150L91.2 230.9 M150 150L54.9 119.1" stroke="#2A2A2A"/>
+      <polygon class="pulse" points="150.0,80.0 209.0,130.8 182.3,194.5 111.2,203.4 104.3,135.2" fill="rgba(225,174,51,.22)" stroke="#E1AE33" stroke-width="2" stroke-dasharray="5 5"/>
       <circle cx="150" cy="150" r="20" fill="#0A0A0A" stroke="#E1AE33" stroke-width="1.5"/>
       <path d="M144 149v-4a6 6 0 0 1 12 0v4M142 149h16v10h-16z" fill="none" stroke="#E1AE33" stroke-width="1.8" stroke-linejoin="round"/>
-      <text x="150" y="24" font-size="16" fill="#E1AE33">Posicionamento</text><text x="150" y="42" font-size="14" fill="#6E6E6E">??</text>
-      <text x="294" y="134" font-size="16" fill="#E1AE33">Tráfego</text><text x="294" y="151" font-size="16" fill="#E1AE33">Pago</text><text x="294" y="169" font-size="14" fill="#6E6E6E">??</text>
-      <text x="150" y="272" font-size="16" fill="#E1AE33">Conscientização</text><text x="150" y="290" font-size="14" fill="#6E6E6E">??</text>
-      <text x="6" y="134" font-size="16" fill="#E1AE33">Qualidade</text><text x="6" y="151" font-size="16" fill="#E1AE33">dos Leads</text><text x="6" y="169" font-size="14" fill="#6E6E6E">??</text>
+      <text x="150" y="22" font-size="16" fill="#E1AE33">Posicionamento</text><text x="150" y="42" font-size="14" fill="#6E6E6E">??</text><text x="292" y="100" font-size="16" fill="#E1AE33">Tráfego</text><text x="292" y="117" font-size="16" fill="#E1AE33">Pago</text><text x="292" y="139" font-size="14" fill="#6E6E6E">??</text><text x="226" y="258" font-size="16" fill="#E1AE33">Conscientização</text><text x="226" y="278" font-size="14" fill="#6E6E6E">??</text><text x="74" y="258" font-size="16" fill="#E1AE33">Qualidade</text><text x="74" y="275" font-size="16" fill="#E1AE33">dos Leads</text><text x="74" y="295" font-size="14" fill="#6E6E6E">??</text><text x="10" y="113" font-size="16" fill="#E1AE33">Vendas</text><text x="10" y="133" font-size="14" fill="#6E6E6E">??</text>
     </svg>
   </div>
   <button class="btn" type="button" data-act="start">DESCOBRIR MEU DIAGNÓSTICO</button>
@@ -270,7 +263,15 @@ const QS = [
   {code:'R$',name:'Faturamento',tag:'PERGUNTA 05 · FATURAMENTO',q:'Qual é o seu faturamento médio mensal com tatuagens?',opts:['Até R$ 5 mil','De R$ 5 mil a R$ 10 mil','De R$ 10 mil a R$ 20 mil','De R$ 20 mil a R$ 50 mil','De R$ 50 mil a R$ 100 mil','Acima de R$ 100 mil']}
 ];
 const SCORES = [0,5,10];
+// Polo Vendas: nota pela faixa de faturamento (pergunta 5), na ordem das alternativas.
+const VENDAS_SCORES = [2,4,6,7,9,10];
+// Os 5 polos do radar, na ordem em que aparecem (sentido horário, a partir do topo).
+const ATTRS = [
+  {code:'POS', name:'Posicionamento'}, {code:'TRF', name:'Tráfego pago'}, {code:'CNS', name:'Conscientização'},
+  {code:'QLD', name:'Qualidade dos leads'}, {code:'VND', name:'Vendas'}
+];
 const TIPS = {
+  VND:'Seu faturamento atual mostra espaço para crescer em vendas. Atrair clientes mais qualificados, com maior intenção e capacidade de investimento, é o caminho mais direto para elevar o valor das suas tatuagens e a previsibilidade da sua agenda.',
   POS:'Seu perfil pode não estar transmitindo toda a qualidade e o valor do seu trabalho. Melhorar sua apresentação e comunicação pode contribuir para atrair clientes mais qualificados.',
   TRF:'Sua estratégia de aquisição pode estar limitando a chegada de novos potenciais clientes. Uma estrutura de campanhas bem organizada pode ajudar a gerar oportunidades com maior consistência.',
   CNS:'Seus potenciais clientes podem estar chegando ao atendimento sem compreender seus diferenciais, a qualidade do seu trabalho e o investimento necessário para contratá-lo.',
@@ -344,11 +345,13 @@ let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, lead
 
 function result() {
   const vals = [0,1,2,3].map(i => st.ans[i] == null ? 0 : SCORES[st.ans[i]]);
-  const total = (vals[0]+vals[1]+vals[2]+vals[3]) / 4;
+  vals.push(st.ans[4] == null ? 0 : VENDAS_SCORES[st.ans[4]]);
+  const total = vals.reduce((a,b) => a + b, 0) / vals.length;
   const si = total < 4 ? 0 : (total < 7.5 ? 1 : 2);
   const min = Math.min(...vals);
-  const weak = min < 10 ? [0,1,2,3].filter(i => vals[i] === min) : [];
-  const strong = [0,1,2,3].filter(i => vals[i] === 10);
+  const idx = vals.map((v,i) => i);
+  const weak = min < 10 ? idx.filter(i => vals[i] === min) : [];
+  const strong = idx.filter(i => vals[i] >= 8 && !weak.includes(i));
   return {vals, total, si, weak, strong, perfect: total === 10};
 }
 const qualified = () => st.ans[4] != null && st.ans[4] >= 2;
@@ -383,7 +386,7 @@ function pick(i, btn) {
   $('bar').style.width = (st.ans.filter(a => a != null).length/5*100) + '%';
   track('quiz_resposta', {pergunta: st.qi+1});
   sendLead({tipo: 'resposta', session_id: st.sessionId, pergunta: st.qi+1, atributo: QS[st.qi].code, resposta: QS[st.qi].opts[i],
-    pontuacao: st.qi < 4 ? SCORES[i] : '', ...dateFields(BR_GUESS), origem: ORIGEM});
+    pontuacao: st.qi < 4 ? SCORES[i] : VENDAS_SCORES[i], ...dateFields(BR_GUESS), origem: ORIGEM});
   later(() => {
     st.locked = false;
     if (st.qi < 4) { st.qi++; renderQ(); try{window.scrollTo(0,0)}catch(e){} }
@@ -405,41 +408,37 @@ function startLoading() {
 function renderResult(animate) {
   const r = result(), sc = SCEN[r.si];
   const p = r.vals.map(v => Math.max(v*10, 3));
-  const dots = [[150,150-p[0]],[150+p[1],150],[150,150+p[2]],[150-p[3],150]];
-  const names = idx => idx.map(i => QS[i].name).join(' · ');
-  const col = v => v === 0 ? 'var(--red)' : (v === 5 ? 'var(--gold)' : 'var(--grn)');
-  const lab = v => v === 0 ? 'Ponto crítico' : (v === 5 ? 'Precisa evoluir' : 'Ponto forte');
+  const dots = p.map((r,k) => { const a = (-90 + 72*k) * Math.PI / 180; return [+(150 + r*Math.cos(a)).toFixed(1), +(150 + r*Math.sin(a)).toFixed(1)]; });
+  const names = idx => idx.map(i => ATTRS[i].name).join(' · ');
+  const col = v => v < 4 ? 'var(--red)' : (v < 8 ? 'var(--gold)' : 'var(--grn)');
+  const lab = v => v < 4 ? 'Ponto crítico' : (v < 8 ? 'Precisa evoluir' : 'Ponto forte');
   const body = r.perfect ? ['Você declarou possuir uma boa estrutura em todos os atributos avaliados.','Use o material como uma oportunidade de revisão e aprimoramento, para manter a consistência e a previsibilidade das suas oportunidades comerciais.'] : sc.body;
   // [linhas do nome, x, y da primeira linha, y do valor]
-  const ax = [[['Posicionamento'],150,22,42],[['Tráfego','Pago'],294,130,169],[['Conscientização'],150,270,290],[['Qualidade','dos Leads'],6,130,169]];
+  const ax = [[["Posicionamento"],150,22,42],[["Tráfego","Pago"],292,100,139],[["Conscientização"],226,258,278],[["Qualidade","dos Leads"],74,258,295],[["Vendas"],10,113,133]];
   $('s-res').innerHTML = `
     <img src="logo.png" alt="Tatuador de Elite" style="height:34px;width:auto;align-self:center">
     <div class="card score up">
       <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mut)">SUA PONTUAÇÃO GERAL</div>
       <div class="cond" style="display:flex;align-items:baseline;gap:4px"><span class="big" id="big">${animate ? '0,0' : fmt(r.total)}</span><span style="font-size:28px;color:#6E6E6E">/10</span></div>
       <div class="cond tag" style="background:${sc.bg};color:${sc.color}">${sc.tag}</div>
-      <svg class="radar" role="img" aria-label="Atributos: posicionamento ${r.vals[0]}, tráfego pago ${r.vals[1]}, conscientização ${r.vals[2]}, qualidade dos leads ${r.vals[3]}, de 10" viewBox="-44 0 388 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
-        <polygon points="150,50 250,150 150,250 50,150" fill="none" stroke="#3A3A3A" stroke-width="1.5"/>
-        <polygon points="150,75 225,150 150,225 75,150" fill="none" stroke="#262626"/>
-        <polygon points="150,100 200,150 150,200 100,150" fill="none" stroke="#262626"/>
-        <polygon points="150,125 175,150 150,175 125,150" fill="none" stroke="#262626"/>
-        <path d="M150 50V250M50 150H250" stroke="#262626"/>
+      <svg class="radar" role="img" aria-label="Atributos: posicionamento ${r.vals[0]}, tráfego pago ${r.vals[1]}, conscientização ${r.vals[2]}, qualidade dos leads ${r.vals[3]}, vendas ${r.vals[4]}, de 10" viewBox="-44 0 388 300" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">
+        <polygon points="150.0,50.0 245.1,119.1 208.8,230.9 91.2,230.9 54.9,119.1" fill="none" stroke="#3A3A3A" stroke-width="1.5"/><polygon points="150.0,75.0 221.3,126.8 194.1,210.7 105.9,210.7 78.7,126.8" fill="none" stroke="#262626"/><polygon points="150.0,100.0 197.6,134.5 179.4,190.5 120.6,190.5 102.4,134.5" fill="none" stroke="#262626"/><polygon points="150.0,125.0 173.8,142.3 164.7,170.2 135.3,170.2 126.2,142.3" fill="none" stroke="#262626"/><path d="M150 150L150.0 50.0 M150 150L245.1 119.1 M150 150L208.8 230.9 M150 150L91.2 230.9 M150 150L54.9 119.1" stroke="#262626"/>
         <g class="grow">
           <polygon points="${dots.map(d => d.join(',')).join(' ')}" fill="rgba(225,174,51,.32)" stroke="#E1AE33" stroke-width="2.5" stroke-linejoin="round"/>
           ${dots.map(d => `<circle cx="${d[0]}" cy="${d[1]}" r="5" fill="#0A0A0A" stroke="#E1AE33" stroke-width="2.5"/>`).join('')}
         </g>
         ${ax.map((a,i) => a[0].map((t,j) => `<text x="${a[1]}" y="${a[2] + j*17}" font-size="16" fill="#B8B8B8">${t}</text>`).join('') + `<text x="${a[1]}" y="${a[3]}" font-size="20" fill="#fff">${r.vals[i]}</text>`).join('')}
       </svg>
-      <div class="bars">${r.vals.map((v,i) => `<div class="brow"><div class="h"><span>${QS[i].name}</span><small style="color:${col(v)}">${lab(v)} · <span class="cond" style="font-size:16px">${v}</span></small></div><div class="track"><i style="width:${Math.max(v*10,3)}%;background:${col(v)}"></i></div></div>`).join('')}</div>
+      <div class="bars">${r.vals.map((v,i) => `<div class="brow"><div class="h"><span>${ATTRS[i].name}</span><small style="color:${col(v)}">${lab(v)} · <span class="cond" style="font-size:16px">${v}</span></small></div><div class="track"><i style="width:${Math.max(v*10,3)}%;background:${col(v)}"></i></div></div>`).join('')}</div>
     </div>
     <div class="two">
-      <div class="card"><div style="color:var(--grn)">PONTOS FORTES</div><div>${r.strong.length ? names(r.strong) : 'Nenhum atributo no nível máximo ainda.'}</div></div>
+      <div class="card"><div style="color:var(--grn)">PONTOS FORTES</div><div>${r.strong.length ? names(r.strong) : 'Nenhum ponto forte identificado ainda.'}</div></div>
       <div class="card"><div style="color:var(--red)">PONTOS DE MELHORIA</div><div>${r.weak.length ? names(r.weak) : 'Nenhum ponto crítico declarado.'}</div></div>
     </div>
     <div class="diag">
       <h2 class="cond">${sc.title}</h2>
       ${body.map(t => `<p>${t}</p>`).join('')}
-      ${r.weak.map(i => `<div class="tip"><div class="lbl" style="font-size:11px">FOCO · ${QS[i].name.toUpperCase()}</div>${TIPS[QS[i].code]}</div>`).join('')}
+      ${r.weak.map(i => `<div class="tip"><div class="lbl" style="font-size:11px">FOCO · ${ATTRS[i].name.toUpperCase()}</div>${TIPS[ATTRS[i].code]}</div>`).join('')}
       <p style="font-size:12px;color:var(--dim)">Autoavaliação indicativa, calculada a partir das suas respostas.</p>
     </div>
     <div class="offer">
@@ -593,10 +592,10 @@ $('lead').addEventListener('submit', async e => {
     resposta_p3_conscientizacao: QS[2].opts[st.ans[2]], resposta_p4_qualidade_leads: QS[3].opts[st.ans[3]],
     resposta_p5_faturamento: QS[4].opts[st.ans[4]],
     // pontuação
-    pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3],
+    pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3], pontuacao_vendas: r.vals[4],
     pontuacao_geral: st.br ? fmt(r.total) : r.total.toFixed(1),
     // diagnóstico e qualificação
-    classificacao: SCEN[r.si].tag, pontos_melhoria: r.weak.map(i => QS[i].name),
+    classificacao: SCEN[r.si].tag, pontos_melhoria: r.weak.map(i => ATTRS[i].name),
     qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
     // consentimento
     aceite_privacidade: 'sim',
