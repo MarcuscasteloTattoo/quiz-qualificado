@@ -237,7 +237,7 @@ p{margin:0}h1,h2{margin:0}
 // ===== CONFIGURAÇÃO =====
 // URL do webhook que recebe os cadastros e os cliques (Make, n8n, Zapier etc.).
 // Vazio = nada é enviado e a tela final avisa que o cadastro não foi salvo.
-const WEBHOOK_URL = '';
+const WEBHOOK_URL = 'https://hook.eu2.make.com/k9inhqnixuvovt99t7pvlgw2iu2zits0';
 // Link da avaliação estratégica (troque por um link de WhatsApp ou agendamento quando estiver pronto).
 const EVAL_URL = 'https://casteloads.com.br/';
 // IDs de rastreamento (deixe vazio para desativar).
@@ -293,19 +293,33 @@ function track(name, p = {}) {
   } catch (e) {}
 }
 
-// Envia o JSON ao webhook num único POST, em modo no-cors com corpo text/plain:
-// funciona com qualquer webhook (Make, n8n, Zapier...) sem configurar CORS e nunca duplica o lead.
-// Retorna false quando não há WEBHOOK_URL ou quando a rede falha. Como a resposta do webhook
-// não é legível nesse modo, erros do lado do webhook aparecem só no histórico dele.
+// Envia ao webhook num único POST (form-urlencoded, modo no-cors): o Make lê cada campo
+// separadamente, não é preciso configurar CORS e nada é enviado em duplicidade.
+// Retorna false quando não há WEBHOOK_URL ou quando a rede falha. A resposta do webhook não é
+// legível nesse modo: erros do lado do Make aparecem só no histórico de execuções do cenário.
+const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+const UTM = {};
+try { const q = new URLSearchParams(location.search); q.forEach((v,k) => { if (/^utm_/.test(k)) UTM[k] = v; }); } catch (x) {}
+const ORIGEM = (() => { try { return document.referrer || 'direto'; } catch (x) { return 'direto'; } })();
+function flat(payload) {
+  const f = new URLSearchParams();
+  for (const [k, v] of Object.entries(payload)) {
+    if (k === 'utm') continue;
+    f.append(k, v == null ? '' : (Array.isArray(v) ? v.join(', ') : String(v)));
+  }
+  for (const k of UTM_KEYS) f.append(k, UTM[k] || '');
+  return f;
+}
 async function sendLead(payload) {
   if (!WEBHOOK_URL) { console.warn('[Integração] WEBHOOK_URL não configurado: o lead NÃO foi salvo.'); return false; }
   try {
-    await fetch(WEBHOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify(payload), keepalive:true});
+    await fetch(WEBHOOK_URL, {method:'POST', mode:'no-cors', body:flat(payload), keepalive:true});
     return true;
   } catch (e) { console.error('[Integração] Falha de rede ao enviar ao webhook.'); return false; }
 }
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
-let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null};
+let st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null, sessionId:null};
 
 function result() {
   const vals = [0,1,2,3].map(i => st.ans[i] == null ? 0 : SCORES[st.ans[i]]);
@@ -347,6 +361,8 @@ function pick(i, btn) {
   document.querySelectorAll('#q .opt').forEach(b => { b.classList.toggle('sel', b === btn); b.setAttribute('aria-pressed', b === btn); });
   $('bar').style.width = (st.ans.filter(a => a != null).length/5*100) + '%';
   track('quiz_resposta', {pergunta: st.qi+1});
+  sendLead({tipo: 'resposta', session_id: st.sessionId, pergunta: st.qi+1, atributo: QS[st.qi].code, resposta: QS[st.qi].opts[i],
+    pontuacao: st.qi < 4 ? SCORES[i] : '', data_hora: new Date().toISOString(), origem: ORIGEM});
   later(() => {
     st.locked = false;
     if (st.qi < 4) { st.qi++; renderQ(); try{window.scrollTo(0,0)}catch(e){} }
@@ -466,11 +482,10 @@ $('lead').addEventListener('submit', async e => {
   ['nome','tel','ig','priv'].forEach(k => setErr(k, err[k]));
   if (Object.keys(err).length) { const first = ['nome','tel','ig','priv'].find(k => err[k]); try { $('f-'+first).focus(); } catch (x) {} return; }
 
-  const r = result(), utm = {};
-  try { new URLSearchParams(location.search).forEach((v,k) => { if (/^utm_/.test(k)) utm[k] = v; }); } catch (x) {}
-  st.leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const r = result();
+  st.leadId = newId('L');
   const payload = {
-    tipo: 'lead', lead_id: st.leadId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
+    tipo: 'lead', lead_id: st.leadId, session_id: st.sessionId, nome, telefone: (ddi === 'outro' ? '+' : ddi) + d, instagram: '@' + ig,
     resposta_p1: QS[0].opts[st.ans[0]], resposta_p2: QS[1].opts[st.ans[1]], resposta_p3: QS[2].opts[st.ans[2]], resposta_p4: QS[3].opts[st.ans[3]],
     faixa_faturamento: QS[4].opts[st.ans[4]],
     pontuacao_posicionamento: r.vals[0], pontuacao_trafego: r.vals[1], pontuacao_conscientizacao: r.vals[2], pontuacao_qualidade_leads: r.vals[3],
@@ -478,7 +493,7 @@ $('lead').addEventListener('submit', async e => {
     pontos_melhoria: r.weak.map(i => QS[i].name),
     qualificacao_comercial: qualified() ? 'Grupo 02 - Material + avaliação' : 'Grupo 01 - Material',
     aceite_privacidade: true,
-    data_hora: new Date().toISOString(), origem: document.referrer || 'direto', utm,
+    data_hora: new Date().toISOString(), origem: ORIGEM,
     clique_download: false, clique_avaliacao: false
   };
   const sbtn = $('lead').querySelector('[type=submit]');
@@ -496,24 +511,24 @@ $('lead').addEventListener('submit', async e => {
 
 $('dl').addEventListener('click', () => {
   track('ebook_download');
-  sendLead({tipo: 'evento', lead_id: st.leadId, evento: 'clique_download', clique_download: true, data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_download', clique_download: true, data_hora: new Date().toISOString()});
 });
 $('eval').addEventListener('click', () => {
   track('avaliacao_estrategica_clique');
-  sendLead({tipo: 'evento', lead_id: st.leadId, evento: 'clique_avaliacao', clique_avaliacao: true, data_hora: new Date().toISOString()});
+  sendLead({tipo: 'evento', lead_id: st.leadId, session_id: st.sessionId, evento: 'clique_avaliacao', clique_avaliacao: true, data_hora: new Date().toISOString()});
 });
 
 // ---- Ações ----
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'start') { st = {...st, step:'q', qi:0, ans:[null,null,null,null,null], locked:false}; track('quiz_iniciado'); renderQ(); show('q'); }
+  if (a === 'start') { st = {...st, step:'q', qi:0, ans:[null,null,null,null,null], locked:false, sessionId: newId('S')}; track('quiz_iniciado'); renderQ(); show('q'); }
   else if (a === 'pick') pick(Number(b.dataset.i), b);
   else if (a === 'back') { if (st.locked) return; if (st.qi > 0) { st.qi--; renderQ(); } else show('intro'); }
   else if (a === 'unlock') { track('material_desbloqueio_clique'); show('form'); }
   else if (a === 'toResult') renderResult(false);
   else if (a === 'policy') { const p = $('pol'); p.hidden = !p.hidden; b.textContent = p.hidden ? 'Ver política de privacidade' : 'Ocultar política de privacidade'; b.setAttribute('aria-expanded', !p.hidden); }
-  else if (a === 'restart') { timers.forEach(clearTimeout); st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null}; show('intro'); }
+  else if (a === 'restart') { timers.forEach(clearTimeout); st = {step:'intro', qi:0, ans:[null,null,null,null,null], locked:false, leadId:null, sessionId:null}; show('intro'); }
 });
 
 show('intro');

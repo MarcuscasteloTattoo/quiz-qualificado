@@ -17,18 +17,24 @@ Para publicar, envie os quatro arquivos para a raiz do site, por exemplo `public
 
 | Constante | Para que serve |
 |---|---|
-| `WEBHOOK_URL` | Webhook que recebe os cadastros e os cliques. **Ainda não preenchido.** Enquanto estiver vazio, nada é enviado e a tela final avisa que o cadastro não foi salvo. |
+| `WEBHOOK_URL` | Webhook do Make que recebe as respostas, o cadastro e os cliques: `https://hook.eu2.make.com/k9inhqnixuvovt99t7pvlgw2iu2zits0` |
 | `EVAL_URL` | Destino do botão "Quero minha avaliação estratégica". Hoje aponta para casteloads.com.br. |
 | `META_PIXEL_ID` | ID do Meta Pixel. Vazio desativa. |
 | `GA4_ID` | ID do Google Analytics 4 (`G-XXXX`). Vazio desativa. |
 
-O envio é um `POST` com corpo JSON (`Content-Type: text/plain`, em modo `no-cors`). Isso funciona com Make, n8n e Zapier sem configurar CORS, e cada lead é enviado uma única vez. Como a resposta do webhook não pode ser lida nesse modo, erros do lado do webhook só aparecem no histórico de execuções dele.
+O envio é um `POST` `application/x-www-form-urlencoded` (modo `no-cors`), e o Make recebe cada campo separado. Nada é enviado em duplicidade. A resposta do webhook não pode ser lida pela página, então os erros aparecem só no histórico de execuções do cenário no Make. Em todos os envios vão `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` (vazios quando ausentes).
 
 ## Dados enviados ao webhook
 
-Lead (`tipo: "lead"`): `lead_id`, `nome`, `telefone`, `instagram`, `resposta_p1` a `resposta_p4`, `faixa_faturamento`, `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_geral`, `classificacao`, `pontos_melhoria`, `qualificacao_comercial`, `aceite_privacidade`, `data_hora`, `origem`, `utm`, `clique_download` e `clique_avaliacao`.
+Cada pessoa recebe um `session_id` ao começar o quiz. Ele liga as respostas ao cadastro.
 
-Cliques (`tipo: "evento"`): `lead_id`, `evento` (`clique_download` ou `clique_avaliacao`), `clique_download` ou `clique_avaliacao` (`true`) e `data_hora`. Use o `lead_id` para atualizar o lead.
+Resposta (`tipo=resposta`), enviada a cada pergunta respondida: `session_id`, `pergunta` (1 a 5), `atributo` (POS, TRF, CNS, QLD ou R$), `resposta`, `pontuacao` (0, 5 ou 10, vazia na pergunta 5), `data_hora` e `origem`. Se a pessoa voltar e trocar uma resposta, a pergunta é enviada de novo: vale a mais recente.
+
+Lead (`tipo=lead`), enviado no cadastro: `lead_id`, `session_id`, `nome`, `telefone`, `instagram`, `resposta_p1` a `resposta_p4`, `faixa_faturamento`, `pontuacao_posicionamento`, `pontuacao_trafego`, `pontuacao_conscientizacao`, `pontuacao_qualidade_leads`, `pontuacao_geral`, `classificacao`, `pontos_melhoria` (separados por vírgula), `qualificacao_comercial`, `aceite_privacidade`, `data_hora`, `origem`, `clique_download` e `clique_avaliacao`.
+
+Cliques (`tipo=evento`): `lead_id`, `session_id`, `evento` (`clique_download` ou `clique_avaliacao`), `clique_download` ou `clique_avaliacao` (`true`) e `data_hora`.
+
+No Make, use um filtro ou roteador pelo campo `tipo` para tratar cada envio.
 
 ## Eventos de rastreamento
 
